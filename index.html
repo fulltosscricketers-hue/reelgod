@@ -165,6 +165,11 @@ span.chip:hover{background:var(--field);color:var(--ink)}
 .sheet-card ul{padding-left:1.2em;margin:0 0 10px}
 .sheet-card .stamp{font-family:var(--mono);font-size:.78rem;color:var(--muted)}
 .sheet-card .btn{margin-top:8px}
+.score{display:flex;align-items:center;gap:8px}
+.track{width:72px;height:6px;border-radius:3px;background:var(--soft);overflow:hidden}
+.fill{height:100%;border-radius:3px;background:currentColor}
+.score.good{color:var(--good)}.score.mid{color:var(--mid)}.score.low{color:var(--low)}
+.score .mono{color:inherit;font-weight:500}
 .toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(20px + env(safe-area-inset-bottom,0px));background:var(--ink);color:var(--bg);border:2px solid var(--edge);font-size:.92rem;font-weight:700;padding:10px 18px;border-radius:999px;z-index:20;max-width:calc(100% - 32px)}
 @media (max-width:700px){
   .site-foot{grid-template-columns:1fr 1fr}
@@ -964,6 +969,14 @@ function showHooks(items){
     var meta=h('div','meta');
     if(it.k)meta.appendChild(h('span','tag',STYLE_NAME[it.k]));
     meta.appendChild(h('span','mono','about '+(words(it.text)/2.8).toFixed(1)+' sec out loud'));
+    if(typeof it.s==='number'){
+      var cls=it.s>=80?'good':(it.s>=68?'mid':'low');
+      var lbl=it.s>=80?'Strong':(it.s>=68?'Good':(it.s>=50?'Okay':'Weak'));
+      var sc=h('div','score '+cls);sc.title='AI estimate of how well this stops the scroll. Not a promise of views.';
+      var tr=h('div','track'),fl=h('div','fill');fl.style.width=it.s+'%';tr.appendChild(fl);
+      sc.appendChild(tr);sc.appendChild(h('span','mono',lbl+' '+it.s));
+      meta.appendChild(sc);
+    }
     var act=h('div','actions');
     act.appendChild(btn('Copy','ghost small',function(){copy(it.text)}));
     act.appendChild(btn('Save','ghost small',function(){addSaved(it.text)}));
@@ -980,8 +993,10 @@ function renderTip(){
 }
 function applyHooks(data){
   var items=(Array.isArray(data)?data:[]).filter(function(x){return x&&typeof x.hook==='string'&&x.hook.trim()}).slice(0,8).map(function(x){
-    return {k:normStyle(x.style),text:x.hook.trim(),why:typeof x.why==='string'?x.why.trim():''};
+    var n=Number(x.score);
+    return {k:normStyle(x.style),text:x.hook.trim(),why:typeof x.why==='string'?x.why.trim():'',s:isFinite(n)?Math.max(20,Math.min(97,Math.round(n))):null};
   });
+  items.sort(function(a,b){return (b.s||0)-(a.s||0)});
   if(!items.length)throw {code:'invalid_json'};
   showHooks(items);
   aiDone.hooks=true;
