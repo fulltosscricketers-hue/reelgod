@@ -626,6 +626,7 @@ function errCopy(e){
   if(c==='human_check_failed')return 'Finish the human check below the button, then try again.';
   if(c==='ai_failed')return "The writer had a hiccup, and you weren't charged. Press the button to try again.";
   if(c==='no_input')return NO_INPUT;
+  if(c==='server_error')return "Your account hit a snag on my side, and you weren't charged. Log out, log back in and try again. If it keeps happening, email ReelGodcontact@gmail.com.";
   if(c==='network')return "Couldn't reach the server. Check your internet and try again.";
   return 'Something broke on my end. Press the button to try again.';
 }
@@ -722,7 +723,7 @@ async function callGenerate(kind,p,brief,signal){
     throw {code:'network'};
   }
   var data=await res.json().catch(function(){return {}});
-  if(!res.ok)throw {code:data.error||'failed',status:res.status};
+  if(!res.ok)throw {code:data.error||'failed',status:res.status,detail:data.detail};
   return data;
 }
 async function run(kind,extra,onOk){
@@ -752,6 +753,7 @@ async function run(kind,extra,onOk){
     if(e&&e.code==='login_required'){markTrial();renderCredits();status(kind,"You've used your free try. Log in and you get 15 credits every day.",false);openLogin();return}
     if(e&&e.code==='no_credits'){loadProfile()}
     if(guestCheck)guestCheck.reset();
+    if(e&&e.detail)try{console.error('server said:',e.detail)}catch(x){}
     status(kind,errCopy(e),false);
   }
 }
