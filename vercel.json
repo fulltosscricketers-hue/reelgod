@@ -1,0 +1,16 @@
+{
+  "redirects": [
+    {
+      "source": "/(.*)",
+      "has": [{ "type": "host", "value": "reelgod.vercel.app" }],
+      "destination": "https://reelgod.in/$1",
+      "permanent": false
+    },
+    {
+      "source": "/(.*)",
+      "has": [{ "type": "host", "value": "www.reelgod.in" }],
+      "destination": "https://reelgod.in/$1",
+      "permanent": true
+    }
+  ]
+}
