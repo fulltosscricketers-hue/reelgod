@@ -1,0 +1,1298 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>ReelGod</title>
+<meta name="description" content="Hooks, timed scripts, captions, hashtags and ideas that fit your actual video. Free daily credits.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%277%27 fill=%27%23FFD93D%27/%3E%3Cpath d=%27M20 8v13a5.5 5.5 0 0 1-11 0v-1%27 fill=%27none%27 stroke=%27%2315120E%27 stroke-width=%273.2%27 stroke-linecap=%27round%27/%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=DM+Sans:wght@400;500;700;800&family=JetBrains+Mono:wght@500&display=swap">
+<style>
+html{-webkit-text-size-adjust:100%}
+body{margin:0}
+[hidden]{display:none!important}
+img{max-width:100%}
+/* Layout: scrolling ticker, then one centered column. A context form feeds a "what I got" read-out and six tool tabs; the big button acts on the open tab.
+   Look: sunny yellow ground, white cards with thick ink outlines and hard offset shadows, hot pink for the main action. */
+:root{
+  --bg:#FFD93D; --surface:#FFFFFF; --ink:#15120E; --muted:#574F40; --edge:#15120E; --shadow:#15120E;
+  --accent:#FF3E7F; --accent-ink:#15120E; --soft:#FFEFA0; --field:#FFF9DB;
+  --mark:#C6FF3D; --mark-ink:#15120E;
+  --good:#0B7A3E; --mid:#8A5300; --low:#B3261E;
+  --display:'Dela Gothic One','Arial Black','Segoe UI',system-ui,sans-serif;
+  --body:'DM Sans','Segoe UI',system-ui,-apple-system,sans-serif;
+  --mono:'JetBrains Mono',ui-monospace,Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#16121F; --surface:#221C30; --ink:#FFF1B8; --muted:#B7ABCC; --edge:#6A5B8F; --shadow:#FF5C93;
+    --accent:#FF5C93; --accent-ink:#16121F; --soft:#2E2642; --field:#1A1526;
+    --good:#5EE0A0; --mid:#F0B24A; --low:#FF8C8C; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#16121F; --surface:#221C30; --ink:#FFF1B8; --muted:#B7ABCC; --edge:#6A5B8F; --shadow:#FF5C93;
+  --accent:#FF5C93; --accent-ink:#16121F; --soft:#2E2642; --field:#1A1526;
+  --good:#5EE0A0; --mid:#F0B24A; --low:#FF8C8C; color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.5;-webkit-font-smoothing:antialiased}
+.ticker{background:var(--ink);color:var(--bg);overflow:hidden;white-space:nowrap;font-family:var(--display);font-size:.78rem;letter-spacing:.1em;text-transform:uppercase;padding:9px 0}
+.ticker-track{display:inline-flex;animation:tick 45s linear infinite}
+.grp{display:flex}
+.ticker span{padding-right:1.6em}
+.ticker span::after{content:"/";margin-left:1.6em;color:var(--accent)}
+@keyframes tick{to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion:reduce){.ticker-track{animation:none}}
+.wrap{width:100%;max-width:920px;margin-inline:auto;padding-inline:max(16px,env(safe-area-inset-left,0px)) max(16px,env(safe-area-inset-right,0px));padding-block:22px 64px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:8px;font-family:var(--display);font-size:1.5rem;letter-spacing:-.01em}
+.brand svg{width:34px;height:34px;flex:none}
+.credit{display:flex;align-items:center;gap:12px;flex-wrap:wrap;justify-content:flex-end}
+.credit .mono{color:var(--ink);font-weight:500}
+.pips{display:flex;gap:3px;flex-wrap:wrap;max-width:210px;margin:5px 0 3px}
+.pip{width:10px;height:15px;border:1.5px solid var(--edge);border-radius:3px;background:var(--surface)}
+.pip.on{background:var(--accent)}
+.login{margin-top:18px;gap:10px}
+@media (max-width:520px){.credit{justify-content:flex-start}}
+h1{font-family:var(--display);font-weight:400;font-size:clamp(2.1rem,7.5vw,3.7rem);line-height:1.04;letter-spacing:-.01em;margin:30px 0 12px;text-wrap:balance}
+.swipe{background:linear-gradient(transparent 56%,var(--accent) 56%,var(--accent) 93%,transparent 93%);padding:0 .08em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.lede{max-width:58ch;color:var(--muted);font-size:1.08rem;margin:0 0 24px}
+.topic,.card,.empty,.tip{border:2px solid var(--edge);border-radius:14px;box-shadow:4px 4px 0 var(--shadow)}
+.topic{background:var(--surface);padding:18px;display:flex;flex-direction:column;gap:14px}
+.field{display:flex;flex-direction:column;gap:6px;min-width:0}
+.topic label,.opt label,.field label{font-family:var(--mono);font-size:.74rem;letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
+.field label span{font-family:var(--body);text-transform:none;letter-spacing:0;font-size:.9rem}
+.topic label.check{font-family:var(--body);text-transform:none;letter-spacing:0;font-size:1rem;font-weight:700;color:var(--ink);display:flex;gap:10px;align-items:flex-start;cursor:pointer}
+input[type=checkbox]{width:20px;height:20px;accent-color:var(--accent);margin:2px 0 0;flex:none}
+.small-hint{color:var(--muted);font-size:.88rem;margin:0 0 0 30px}
+.ctx-opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
+input[type=text],input[type=email],select,textarea{font:inherit;color:var(--ink);background:var(--field);border:2px solid var(--edge);border-radius:10px;padding:10px 12px;min-height:46px;width:100%;min-width:0}
+textarea{resize:vertical;min-height:110px}
+input[type=text]{font-size:1.05rem}
+input::placeholder,textarea::placeholder{color:var(--muted)}
+.gen-row{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.gen-row .hint{color:var(--muted);font-size:.9rem;flex:1 1 220px}
+.btn{font:inherit;font-weight:700;border-radius:10px;min-height:46px;padding:0 18px;cursor:pointer;border:2px solid var(--edge)}
+.btn.primary{background:var(--accent);color:var(--accent-ink);box-shadow:3px 3px 0 var(--shadow);font-size:1.02rem}
+.btn.ghost{background:var(--surface);color:var(--ink)}
+.btn.small{min-height:38px;padding:0 13px;font-size:.88rem}
+.btn:hover{filter:brightness(1.05)}
+.btn.primary:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--shadow)}
+.btn.ghost:active{transform:translateY(1px)}
+:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.brief{margin-top:18px;gap:14px}
+.brief-sum{margin:0;font-size:1.08rem;font-weight:500}
+.brief-rows{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+.brief-rows div{background:var(--field);border:2px solid var(--edge);border-radius:10px;padding:10px 12px;min-width:0}
+.brief-rows b,.brief h3{display:block;font-family:var(--mono);font-size:.72rem;letter-spacing:.07em;text-transform:uppercase;font-weight:500;color:var(--muted);margin:0 0 4px}
+.brief-rows span{overflow-wrap:anywhere}
+.brief ul.plain{margin:0;padding-left:1.2em;overflow-wrap:anywhere}
+.brief ul.plain li{margin-bottom:3px}
+.brief .srcs{margin:0;padding-left:1.2em;overflow-wrap:anywhere}
+.brief .srcs a{color:var(--ink);font-weight:700}
+.stale{margin:0;background:var(--soft);border:2px dashed var(--edge);border-radius:10px;padding:8px 12px;font-size:.92rem}
+.tabs{display:flex;gap:8px;overflow-x:auto;margin:26px 0 16px;padding:2px 2px 8px;scrollbar-width:thin}
+.tab{font:inherit;font-weight:700;font-size:.95rem;white-space:nowrap;background:var(--surface);color:var(--ink);border:2px solid var(--edge);border-radius:999px;padding:8px 18px;min-height:42px;cursor:pointer}
+.tab[aria-selected=true]{background:var(--ink);color:var(--bg);box-shadow:3px 3px 0 var(--accent)}
+.opts{display:flex;gap:14px;flex-wrap:wrap;align-items:flex-end;margin-bottom:6px}
+.opt{display:flex;flex-direction:column;gap:6px;min-width:0}
+.opt.grow{flex:1 1 280px}
+.desc{color:var(--muted);font-size:.98rem;margin:10px 0 16px;min-height:1.4em;max-width:62ch}
+.status{display:flex;align-items:center;gap:12px;background:var(--surface);border:2px dashed var(--edge);border-radius:12px;padding:8px 8px 8px 14px;font-size:.95rem;font-weight:500;margin:0 0 16px}
+.status span{flex:1;min-width:0}
+.list{list-style:none;margin:0;padding:0 4px 4px 0;display:flex;flex-direction:column;gap:14px}
+.card{background:var(--surface);padding:16px 18px;display:flex;flex-direction:column;gap:12px}
+.hook-text{font-family:var(--body);font-weight:800;font-size:1.32rem;line-height:1.28;margin:0;text-wrap:pretty}
+.why{margin:0;color:var(--muted);font-size:.92rem}
+mark{background:var(--mark);color:var(--mark-ink);padding:0 .18em;border-radius:3px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.meta{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.tag{font-family:var(--mono);font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;background:var(--soft);color:var(--ink);border:1.5px solid var(--edge);border-radius:6px;padding:2px 8px}
+.mono{font-family:var(--mono);font-size:.8rem;color:var(--muted);font-variant-numeric:tabular-nums}
+.actions{display:flex;gap:8px;margin-left:auto;flex-wrap:wrap}
+.tip{background:var(--surface);padding:12px 16px;font-size:.95rem;margin:18px 4px 0 0}
+.tip b{font-weight:800}
+.sect{margin-top:34px}
+.sect h2{font-family:var(--display);font-weight:400;font-size:1.35rem;margin:0 0 4px}
+.sect p{margin:0 0 12px;color:var(--muted);font-size:.95rem}
+.saved-row{display:flex;align-items:center;gap:8px;background:var(--surface);border:2px solid var(--edge);border-radius:10px;padding:10px 12px;flex-wrap:wrap}
+.saved-row span{flex:1 1 200px;min-width:0;overflow-wrap:anywhere;font-weight:500}
+.cap{white-space:pre-wrap;margin:0;font-size:1.02rem}
+.groups{display:flex;flex-direction:column;gap:18px}
+.group h3{font-family:var(--mono);font-size:.75rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:0 0 8px;font-weight:500}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{font-family:var(--mono);font-size:.86rem;background:var(--surface);color:var(--ink);border:2px solid var(--edge);border-radius:8px;padding:7px 11px;min-height:38px;cursor:pointer;overflow-wrap:anywhere;text-align:left}
+.chip:hover{background:var(--mark);color:var(--mark-ink)}
+span.chip{cursor:default;background:var(--field)}
+span.chip:hover{background:var(--field);color:var(--ink)}
+.idea{gap:6px}
+.idea .row{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.idea p{margin:0;font-weight:700;min-width:0;overflow-wrap:anywhere}
+.idea .why{font-weight:400}
+.sc-title{font-family:var(--display);font-weight:400;font-size:1.5rem;line-height:1.15;margin:0}
+.sc-part{gap:10px}
+.sc-part .row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.sc-say{margin:0;font-size:1.1rem;line-height:1.5;overflow-wrap:anywhere;font-weight:500}
+.sc-show{margin:0;color:var(--muted);font-size:.94rem;overflow-wrap:anywhere}
+.sc-show b{font-family:var(--mono);font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;font-weight:500;margin-right:8px;color:var(--ink)}
+.empty{background:var(--surface);padding:24px 20px;color:var(--muted)}
+.empty b{display:block;color:var(--ink);font-family:var(--display);font-weight:400;font-size:1.25rem;margin-bottom:6px}
+.bars{display:flex;flex-direction:column;gap:18px}
+.bar-label{display:flex;justify-content:space-between;gap:8px;margin-bottom:6px;font-size:.95rem;font-weight:800;flex-wrap:wrap}
+.bar-label span{font-weight:500;color:var(--muted)}
+.cells{display:grid;grid-template-columns:repeat(24,minmax(0,1fr));gap:2px}
+.cell{height:32px;border-radius:4px;background:var(--soft);border:1.5px solid var(--edge)}
+.cell.on{background:var(--accent)}
+.axis{display:flex;justify-content:space-between;margin-top:6px}
+.plan{margin:12px 0 0;padding-left:1.2em;color:var(--muted);font-size:.98rem;max-width:62ch}
+.plan li{margin-bottom:5px}
+.foot{margin:44px 0 0;color:var(--muted);font-size:.92rem;max-width:58ch}
+.site-foot{margin:56px 0 0;border-top:3px solid var(--edge);padding-top:28px;display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:28px 40px}
+.site-foot .sf-brand{font-family:var(--display);font-size:1.5rem;line-height:1}
+.site-foot .sf-line{margin:10px 0 0;color:var(--muted);font-size:.95rem;max-width:34ch}
+.site-foot h3{margin:0 0 10px;font-family:var(--mono);font-weight:500;font-size:.74rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.site-foot ul{list-style:none;margin:0;padding:0;display:grid;gap:4px}
+.site-foot a,.site-foot .linkbtn{font:inherit;font-weight:700;color:var(--ink);text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:3px;text-decoration-color:var(--accent);background:none;border:0;padding:6px 0;min-height:34px;cursor:pointer;text-align:left}
+.site-foot a:hover,.site-foot .linkbtn:hover{background:var(--accent);color:var(--accent-ink);text-decoration-color:transparent}
+.sf-legal{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:6px 24px;justify-content:space-between;border-top:2px solid var(--edge);padding-top:16px;color:var(--muted);font-size:.88rem}
+.sf-legal p{margin:0}
+.sheet{position:fixed;inset:0;z-index:30;background:rgba(21,18,14,.6);display:flex;align-items:flex-start;justify-content:center;overflow-y:auto;padding:calc(24px + env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) calc(24px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}
+.sheet[hidden]{display:none}
+.sheet-card{background:var(--surface);color:var(--ink);border:2px solid var(--edge);border-radius:16px;box-shadow:6px 6px 0 var(--shadow);width:100%;max-width:640px;padding:24px;min-width:0}
+.sheet-card h2{margin:0 0 12px;font-family:var(--display);font-weight:400;font-size:1.6rem;line-height:1.1;text-wrap:balance}
+.sheet-card h3{margin:20px 0 4px;font-size:1rem}
+.sheet-card p,.sheet-card li{max-width:62ch;margin:0 0 10px}
+.sheet-card ul{padding-left:1.2em;margin:0 0 10px}
+.sheet-card .stamp{font-family:var(--mono);font-size:.78rem;color:var(--muted)}
+.sheet-card .btn{margin-top:8px}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(20px + env(safe-area-inset-bottom,0px));background:var(--ink);color:var(--bg);border:2px solid var(--edge);font-size:.92rem;font-weight:700;padding:10px 18px;border-radius:999px;z-index:20;max-width:calc(100% - 32px)}
+@media (max-width:700px){
+  .site-foot{grid-template-columns:1fr 1fr}
+  .site-foot > div:first-child{grid-column:1/-1}
+}
+@media (max-width:520px){
+  .actions{margin-left:0;width:100%}
+  .actions .btn{flex:1}
+  .hook-text{font-size:1.18rem}
+  .idea .row{flex-direction:column;align-items:flex-start}
+  .brand{font-size:1.3rem}
+}
+</style>
+</head>
+<body>
+
+<div class="ticker" aria-hidden="true">
+  <div class="ticker-track">
+    <div class="grp"><span>Stop the scroll</span><span>Wait for it</span><span>Watch till the end</span><span>Save this for later</span><span>Send this to your friend</span><span>Part 2 if this blows up</span></div>
+    <div class="grp"><span>Stop the scroll</span><span>Wait for it</span><span>Watch till the end</span><span>Save this for later</span><span>Send this to your friend</span><span>Part 2 if this blows up</span></div>
+  </div>
+</div>
+
+<div class="wrap">
+  <header class="top">
+    <div class="brand">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><ellipse cx="20" cy="5" rx="7" ry="2.6" fill="none" stroke="var(--accent)" stroke-width="2.4"/><path d="M20 10v12a6.5 6.5 0 0 1-13 0v-1M3.5 19.5l3 3 3-3" fill="none" stroke="var(--ink)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      ReelGod
+    </div>
+    <div class="credit" id="credit"></div>
+  </header>
+
+  <div class="card login" id="loginPanel" hidden>
+    <h2 class="sc-title">Log in for 15 credits a day</h2>
+    <p class="sc-show">Guests get one free hook try. Members get 15 credits every day, and they refill overnight.</p>
+    <div class="actions" style="margin-left:0">
+      <button class="btn primary small" type="button" id="loginGoogle">Continue with Google</button>
+    </div>
+    <form id="emailForm" class="topic" style="margin-top:16px">
+      <label for="loginEmail">Or get a login link by email</label>
+      <input type="email" id="loginEmail" autocomplete="email" placeholder="you@example.com" required>
+      <div id="tsLogin"></div>
+      <div class="actions" style="margin-left:0;margin-top:10px">
+        <button class="btn ghost small" type="submit" id="emailBtn">Email me a link</button>
+        <button class="btn ghost small" type="button" id="loginClose">Not now</button>
+      </div>
+    </form>
+    <p class="why" id="loginMsg" role="status"></p>
+  </div>
+
+    <h1>Don't waste your first <span class="swipe">three seconds.</span></h1>
+  <p class="lede">Tell me what your video is about and who's going to watch it. I read what you wrote first, work out what would make that crowd stop and stay, and only then write. No fill-in-the-blank templates.</p>
+
+  <form class="topic" id="topicForm" autocomplete="off">
+    <div class="field">
+      <label for="topic">What's the video about?</label>
+      <input type="text" id="topic" maxlength="60" value="morning routine" placeholder="e.g. budget travel, gym for beginners, study tips">
+    </div>
+    <div class="field">
+      <label for="ctx">Tell me more <span>This is the box that matters. Who's watching, what actually happens, what's the awkward or surprising part? The more real detail you give me, the less generic it gets.</span></label>
+      <textarea id="ctx" maxlength="1200" placeholder="Example: I wake up at 5am for a week and film the bad days too. It's for college students who can't get out of bed.">I wake up at 5am for a week and film the bad days too. It's for college students who can't get out of bed.</textarea>
+    </div>
+    <div class="ctx-opts">
+      <div class="field"><label for="plat">Where's it going?</label>
+        <select id="plat">
+          <option value="reels">Reels, Shorts, TikTok</option>
+          <option value="youtube">YouTube video</option>
+          <option value="linkedin">LinkedIn video</option>
+          <option value="x">X video</option>
+        </select></div>
+      <div class="field"><label for="lang">Which language?</label>
+        <select id="lang">
+          <option>English</option>
+          <option>Hinglish</option>
+          <option>Hindi</option>
+          <option>Tamil</option>
+          <option>Telugu</option>
+          <option>Malayalam</option>
+          <option>Kannada</option>
+          <option>Bengali</option>
+          <option>Marathi</option>
+        </select></div>
+      <div class="field"><label for="tone">How do you sound?</label>
+        <select id="tone">
+          <option value="natural">Like a friend</option>
+          <option value="energetic">Hyped</option>
+          <option value="calm">Calm and clear</option>
+          <option value="funny">Funny</option>
+          <option value="serious">Serious</option>
+        </select></div>
+    </div>
+    <div class="field" id="searchRow" hidden>
+      <label class="check" for="useSearch"><input type="checkbox" id="useSearch" checked><span>Check Google first for what people are asking about this topic</span></label>
+      <p class="small-hint">A little slower, but the writing picks up on what people care about right now. The search only uses your topic and audience, nothing personal about you.</p>
+    </div>
+    <div id="tsBox" hidden><div id="tsGuest"></div></div>
+    <div class="gen-row">
+      <button class="btn primary" type="submit" id="genBtn">Give me hooks</button>
+      <span class="hint">This works on whichever tab is open. Hooks, captions and ideas cost 1 credit, a script costs 3, and hashtags and timing are free.</span>
+    </div>
+  </form>
+
+  <div class="card brief" id="briefPanel" hidden aria-live="polite"></div>
+
+  <div class="tabs" role="tablist" aria-label="Tools" id="tabs">
+    <button class="tab" role="tab" id="tab-hooks" data-tab="hooks" aria-selected="true" aria-controls="panel-hooks">Hooks</button>
+    <button class="tab" role="tab" id="tab-script" data-tab="script" aria-selected="false" aria-controls="panel-script" tabindex="-1">Script</button>
+    <button class="tab" role="tab" id="tab-captions" data-tab="captions" aria-selected="false" aria-controls="panel-captions" tabindex="-1">Captions</button>
+    <button class="tab" role="tab" id="tab-tags" data-tab="tags" aria-selected="false" aria-controls="panel-tags" tabindex="-1">Hashtags</button>
+    <button class="tab" role="tab" id="tab-ideas" data-tab="ideas" aria-selected="false" aria-controls="panel-ideas" tabindex="-1">Ideas</button>
+    <button class="tab" role="tab" id="tab-timing" data-tab="timing" aria-selected="false" aria-controls="panel-timing" tabindex="-1">When to post</button>
+    <button class="tab" role="tab" id="tab-history" data-tab="history" aria-selected="false" aria-controls="panel-history" tabindex="-1">History</button>
+  </div>
+
+  <section id="panel-hooks" role="tabpanel" aria-labelledby="tab-hooks">
+    <div class="opts">
+      <div class="opt"><label for="hStyle">What kind of hook?</label>
+        <select id="hStyle">
+          <option value="mix">A bit of everything</option>
+          <option value="curiosity">Curiosity</option>
+          <option value="shock">Warning</option>
+          <option value="story">Story</option>
+          <option value="contrarian">Contrarian</option>
+          <option value="howto">How-to</option>
+          <option value="fomo">FOMO</option>
+        </select></div>
+    </div>
+    <p class="desc" id="hDesc"></p>
+    <div class="status" id="st-hooks" role="status" hidden><span></span><button class="btn ghost small" type="button">Stop</button></div>
+    <ul class="list" id="hookList"></ul>
+    <div class="tip" id="hTip"></div>
+    <div class="sect">
+      <h2>Your keepers</h2>
+      <p id="savedNote">Saved in this browser only, so they're gone if you clear it.</p>
+      <ul class="list" id="savedList"></ul>
+      <div style="margin-top:10px"><button class="btn ghost small" type="button" id="copyAllSaved">Copy all of them</button></div>
+    </div>
+  </section>
+
+  <section id="panel-script" role="tabpanel" aria-labelledby="tab-script" hidden>
+    <div class="opts">
+      <div class="opt grow"><label for="sHook">Your opening line</label>
+        <textarea id="sHook" maxlength="200" placeholder="Hit Script on a hook you like, or type your own. Leave it empty and I'll write one."></textarea></div>
+    </div>
+    <div class="opts">
+      <div class="opt"><label for="sLen">How long?</label>
+        <select id="sLen">
+          <option value="15">15 seconds</option>
+          <option value="30" selected>30 seconds</option>
+          <option value="60">60 seconds</option>
+          <option value="120">2 minutes</option>
+        </select></div>
+      <div class="opt"><label for="sFmt">How are you filming?</label>
+        <select id="sFmt">
+          <option value="face">Talking to camera</option>
+          <option value="voice">Voiceover on footage</option>
+          <option value="screen">Screen recording</option>
+        </select></div>
+    </div>
+    <p class="desc">I build the script around what I read in your video: the tension that keeps people watching, then the payoff. Anything only you would know shows up as a [bracket], so I'm not making things up about you.</p>
+    <div class="status" id="st-script" role="status" hidden><span></span><button class="btn ghost small" type="button">Stop</button></div>
+    <div id="scriptOut"></div>
+  </section>
+
+  <section id="panel-captions" role="tabpanel" aria-labelledby="tab-captions" hidden>
+    <p class="desc">Four captions, four different angles, and each one ends with something for people to do. They follow the language and voice you picked up top.</p>
+    <div class="status" id="st-captions" role="status" hidden><span></span><button class="btn ghost small" type="button">Stop</button></div>
+    <ul class="list" id="capList"></ul>
+  </section>
+
+  <section id="panel-tags" role="tabpanel" aria-labelledby="tab-tags" hidden>
+    <div class="opts">
+      <button class="btn ghost" type="button" id="tMix">Copy my 5</button>
+      <button class="btn ghost" type="button" id="tAll">Copy everything</button>
+    </div>
+    <p class="desc">Tap a tag to copy it. A handful of relevant ones beats a giant pile, so the suggested mix is just five.</p>
+    <div class="status" id="st-tags" role="status" hidden><span></span><button class="btn ghost small" type="button">Stop</button></div>
+    <div class="groups" id="tagGroups"></div>
+  </section>
+
+  <section id="panel-ideas" role="tabpanel" aria-labelledby="tab-ideas" hidden>
+    <p class="desc">Ten ideas for what to post next, each tied to something in your video or something your audience is stuck on.</p>
+    <div class="status" id="st-ideas" role="status" hidden><span></span><button class="btn ghost small" type="button">Stop</button></div>
+    <ul class="list" id="ideaList"></ul>
+  </section>
+
+  <section id="panel-timing" role="tabpanel" aria-labelledby="tab-timing" hidden>
+    <div class="opts">
+      <div class="opt"><label for="pPlat">Which platform?</label>
+        <select id="pPlat">
+          <option value="instagram">Instagram</option>
+          <option value="tiktok">TikTok</option>
+          <option value="shorts">YouTube Shorts</option>
+          <option value="linkedin">LinkedIn</option>
+          <option value="x">X</option>
+        </select></div>
+    </div>
+    <p class="desc">Good places to start, in your audience's local time. If your followers are mostly in India, read these as IST.</p>
+    <div class="bars" id="timeBars"></div>
+    <ol class="plan" id="timePlan"></ol>
+  </section>
+
+  <section id="panel-history" role="tabpanel" aria-labelledby="tab-history" hidden>
+    <p class="desc">Everything you've generated, newest first. Open one and your video details come back along with the result, so you can pick up where you left off.</p>
+    <ul class="list" id="histList"></ul>
+  </section>
+
+  <p class="foot">Everything here is written by AI, so read it out loud once before you film and fix anything that doesn't sound like you. If a line feels weird in your mouth, it'll feel weird on camera too.</p>
+
+  <footer class="site-foot">
+    <div>
+      <div class="sf-brand">ReelGod</div>
+      <p class="sf-line">Hooks, scripts and captions that fit your actual video. Made for people who film a lot.</p>
+    </div>
+    <nav aria-label="Tools">
+      <h3>Tools</h3>
+      <ul>
+        <li><button class="linkbtn" type="button" data-goto="hooks">Hooks</button></li>
+        <li><button class="linkbtn" type="button" data-goto="script">Script writer</button></li>
+        <li><button class="linkbtn" type="button" data-goto="captions">Captions</button></li>
+        <li><button class="linkbtn" type="button" data-goto="tags">Hashtags</button></li>
+        <li><button class="linkbtn" type="button" data-goto="ideas">Ideas</button></li>
+      </ul>
+    </nav>
+    <nav aria-label="About ReelGod">
+      <h3>ReelGod</h3>
+      <ul>
+        <li><button class="linkbtn" type="button" data-sheet="about">About</button></li>
+        <li><button class="linkbtn" type="button" data-sheet="credits">How credits work</button></li>
+        <li><button class="linkbtn" type="button" data-sheet="privacy">Privacy</button></li>
+        <li><button class="linkbtn" type="button" data-sheet="terms">Terms</button></li>
+        <li><button class="linkbtn" type="button" data-sheet="contact">Contact</button></li>
+      </ul>
+    </nav>
+    <div class="sf-legal">
+      <p>&copy; 2027 ReelGod. All rights reserved.</p>
+      <p>Not affiliated with TikTok, Instagram, YouTube or Snapchat.</p>
+    </div>
+  </footer>
+</div>
+
+<div class="sheet" id="sheet" hidden>
+  <div class="sheet-card" role="dialog" aria-modal="true" aria-labelledby="sheetTitle" tabindex="-1" id="sheetCard">
+    <div id="sheetBody"></div>
+    <button class="btn ghost small" type="button" id="sheetClose">Close</button>
+  </div>
+</div>
+<template id="sh-about">
+  <h2 id="sheetTitle">About ReelGod</h2>
+  <p>The first three seconds decide whether anyone watches the rest. ReelGod exists to help you win them.</p>
+  <p>You describe your video and add anything that matters: who it's for, what happens, what's odd about it. ReelGod reads that first, the way a strategist would, then writes hooks, a timed script with what to say and what to show, captions, hashtags and follow-up ideas that fit that video. It doesn't fill a template with your topic.</p>
+  <p>It's free to try. Guests get one hook try, and members get daily credits.</p>
+</template>
+<template id="sh-credits">
+  <h2 id="sheetTitle">How credits work</h2>
+  <p>Credits keep ReelGod free and fast for everyone, and stop bots from draining it.</p>
+  <ul>
+    <li><b>Guests:</b> one free hook try.</li>
+    <li><b>Members:</b> 15 credits every day. They refill overnight.</li>
+  </ul>
+  <h3>What things cost</h3>
+  <ul>
+    <li>Hooks: 1 credit</li>
+    <li>Captions: 1 credit</li>
+    <li>Ideas: 1 credit</li>
+    <li>Script: 3 credits</li>
+    <li>Hashtags and When to post: free</li>
+  </ul>
+  <p>Unused credits don't carry over to the next day.</p>
+</template>
+<template id="sh-privacy">
+  <h2 id="sheetTitle">Privacy</h2>
+  <p class="stamp">Last updated December 2026</p>
+  <h3>What ReelGod keeps</h3>
+  <p>If you're logged in: the video details you type, what ReelGod writes back, and the hooks you choose to save. They're stored in your account and only you can see them. Guests' saved hooks stay in their own browser. You can delete saved hooks and history items whenever you like.</p>
+  <h3>Where your text goes</h3>
+  <p>What you type is sent to Google's Gemini AI to write your results. Keep private information, like phone numbers or addresses, out of the video details.</p>
+  <h3>What ReelGod doesn't do</h3>
+  <p>It doesn't sell your data and it doesn't show ads.</p>
+  <h3>Accounts</h3>
+  <p>If you log in with Google or email, ReelGod keeps your email address and basic profile name to run your account and your daily credits. Guests are limited to one free try, tracked with an anonymous device ID and a scrambled copy of the network address. Those are never shown or sold.</p>
+</template>
+<template id="sh-contact">
+  <h2 id="sheetTitle">Contact</h2>
+  <p>Found a bug, got an idea, or have a question about your account? Email us.</p>
+  <p><b style="user-select:all">ReelGodcontact@gmail.com</b></p>
+  <p class="stamp">Include what you were doing and what went wrong. Never send passwords or API keys.</p>
+</template>
+<template id="sh-terms">
+  <h2 id="sheetTitle">Terms</h2>
+  <p class="stamp">Last updated December 2026</p>
+  <ul>
+    <li><b>It's AI.</b> ReelGod can get facts wrong or write a line that doesn't suit you. Check every fact and read each line out loud before you post.</li>
+    <li><b>You're responsible for what you post.</b> Don't use ReelGod to harass people, mislead people, break the law, or break a platform's rules.</li>
+    <li><b>What you create is yours.</b> You can use the hooks, scripts and captions anywhere. ReelGod doesn't promise views, followers or income.</li>
+    <li><b>Limits can change.</b> Daily credits and costs may be adjusted to keep the site working for everyone, and accounts that abuse it may be blocked.</li>
+    <li><b>No affiliation.</b> ReelGod isn't connected to TikTok, Instagram, YouTube, Snapchat or any other platform.</li>
+    <li><b>As is.</b> The service is provided as it is, and it may be down or change at any time.</li>
+  </ul>
+</template>
+
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+<script src="config.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script>
+(function(){
+'use strict';
+var $=function(id){return document.getElementById(id)};
+var topicEl=$('topic');
+var DEF_TOPIC=topicEl.value,DEF_CTX=$('ctx').value;
+
+function topic(){var v=topicEl.value.trim().replace(/\s+/g,' ');return v||'your topic'}
+function h(tag,cls,txt){var e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e}
+function btn(label,cls,fn){var b=h('button','btn '+cls,label);b.type='button';b.addEventListener('click',fn);return b}
+function clear(el){while(el.firstChild)el.removeChild(el.firstChild)}
+function words(text){return text.split(/\s+/).filter(Boolean).length}
+function mmss(n){var m=Math.floor(n/60),s=n%60;return m+':'+(s<10?'0':'')+s}
+function isDefault(){return topicEl.value===DEF_TOPIC&&$('ctx').value===DEF_CTX}
+
+var toastTimer=null;
+function toast(msg){var t=$('toast');t.textContent=msg;t.hidden=false;clearTimeout(toastTimer);toastTimer=setTimeout(function(){t.hidden=true},1600)}
+function copy(text,label){
+  function fallback(){
+    try{
+      var ta=document.createElement('textarea');ta.value=text;ta.setAttribute('readonly','');
+      ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();
+      var ok=document.execCommand('copy');document.body.removeChild(ta);
+      toast(ok?(label||'Copied'):'Select the text and copy it yourself');
+    }catch(e){toast('Select the text and copy it yourself')}
+  }
+  try{
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(function(){toast(label||'Copied')},fallback);
+    }else fallback();
+  }catch(e){fallback()}
+}
+
+/* ---------- Supabase + the server function ---------- */
+var CFG=window.REELGOD_CONFIG||{};
+var sb=(window.supabase&&CFG.SUPABASE_URL&&CFG.SUPABASE_KEY)?window.supabase.createClient(CFG.SUPABASE_URL,CFG.SUPABASE_KEY):null;
+var canSearch=false;
+var session=null;
+var ctl={};
+var aiDone={hooks:false};
+var NO_INPUT='Give me a topic or a few words about your video first.';
+
+/* ---------- Credits (the server is the boss, this only shows them) ---------- */
+var COST={hooks:1,script:3,captions:1,ideas:1,tags:0,timing:0};
+var DAILY=15;
+var cr={member:false,left:0,day:''};
+function istDay(){return new Date(Date.now()+19800000).toISOString().slice(0,10)}
+function trialUsed(){try{return localStorage.getItem('reelgod.trial')==='1'}catch(e){return false}}
+function markTrial(){try{localStorage.setItem('reelgod.trial','1')}catch(e){}}
+function deviceId(){
+  try{
+    var d=localStorage.getItem('reelgod.device');
+    if(!d){d=(window.crypto&&crypto.randomUUID)?crypto.randomUUID():String(Math.random()).slice(2)+String(Date.now());localStorage.setItem('reelgod.device',d)}
+    return d;
+  }catch(e){return ''}
+}
+function untilRefill(){
+  var n=Date.now()+19800000,next=(Math.floor(n/86400000)+1)*86400000;
+  var mins=Math.max(1,Math.round((next-n)/60000)),hh=Math.floor(mins/60),mm=mins%60;
+  return hh>0?hh+'h '+mm+'m':mm+'m';
+}
+function openLogin(){
+  var p=$('loginPanel');p.hidden=false;
+  mountLoginCheck();
+  try{p.scrollIntoView({block:'nearest',behavior:'smooth'})}catch(e){}
+}
+function renderCredits(){
+  var box=$('credit');clear(box);
+  var gone=!cr.member&&trialUsed();
+  var total=cr.member?DAILY:1,left=cr.member?cr.left:(gone?0:1);
+  var txt=cr.member?left+' of '+DAILY+' credits left today':(left>0?'1 free hook try left':'Free try used');
+  var col=h('div');
+  col.appendChild(h('div','mono',txt));
+  var pips=h('div','pips');pips.setAttribute('aria-hidden','true');
+  for(var i=0;i<total;i++)pips.appendChild(h('span','pip'+(i<left?' on':'')));
+  col.appendChild(pips);
+  if(cr.member)col.appendChild(h('div','mono','Refills in '+untilRefill()));
+  box.appendChild(col);
+  if(cr.member){
+    box.appendChild(btn('Log out','ghost small',function(){if(sb)sb.auth.signOut()}));
+  }else{
+    box.appendChild(btn('Log in','ghost small',function(){var p=$('loginPanel');if(p.hidden)openLogin();else p.hidden=true}));
+  }
+  var tb=$('tsBox');if(tb)tb.hidden=cr.member||gone||!CFG.TURNSTILE_SITEKEY;
+}
+function gate(kind){
+  if(!sb){status(kind,"The site isn't connected to its server yet.",false);return false}
+  var cost=COST[kind]||0;
+  if(!cr.member){
+    if(kind==='hooks'&&!trialUsed())return true;
+    status(kind,kind==='hooks'
+      ?"You've used your free try. Log in and you get 15 credits every day."
+      :'This one is for logged-in creators. Log in and you get 15 credits every day. Guests get one free hook try.',false);
+    openLogin();
+    return false;
+  }
+  if(cr.day&&cr.day<istDay()){cr.left=DAILY;cr.day=istDay()}
+  if(!cost||cr.left>=cost)return true;
+  status(kind,'That costs '+cost+' credit'+(cost>1?'s':'')+' and you have '+cr.left+' left. Your credits refill in '+untilRefill()+'.',false);
+  return false;
+}
+async function loadProfile(){
+  if(!sb||!session)return;
+  var r=await sb.from('profiles').select('credits,credits_day').eq('id',session.user.id).maybeSingle();
+  if(r.data){
+    cr.left=r.data.credits_day<istDay()?DAILY:r.data.credits;
+    cr.day=r.data.credits_day<istDay()?istDay():r.data.credits_day;
+  }else{cr.left=DAILY;cr.day=istDay()}
+  renderCredits();
+}
+
+/* ---------- human check (Cloudflare Turnstile, optional until you add a site key) ---------- */
+var tsReady=null;
+function loadTurnstile(){
+  if(!CFG.TURNSTILE_SITEKEY)return Promise.resolve(null);
+  if(tsReady)return tsReady;
+  tsReady=new Promise(function(res){
+    var s=document.createElement('script');
+    s.src='https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
+    s.async=true;s.onload=function(){res(window.turnstile||null)};s.onerror=function(){res(null)};
+    document.head.appendChild(s);
+  });
+  return tsReady;
+}
+function makeCheck(el){
+  var w={id:null,token:''};
+  loadTurnstile().then(function(t){
+    if(!t||!el)return;
+    w.id=t.render(el,{sitekey:CFG.TURNSTILE_SITEKEY,callback:function(x){w.token=x},'expired-callback':function(){w.token=''},'error-callback':function(){w.token=''}});
+  });
+  w.reset=function(){w.token='';try{if(w.id!==null&&window.turnstile)window.turnstile.reset(w.id)}catch(e){}};
+  return w;
+}
+var guestCheck=null,loginCheck=null;
+function mountGuestCheck(){if(!guestCheck&&CFG.TURNSTILE_SITEKEY&&$('tsBox'))guestCheck=makeCheck($('tsGuest'))}
+function mountLoginCheck(){if(!loginCheck&&CFG.TURNSTILE_SITEKEY&&$('tsLogin'))loginCheck=makeCheck($('tsLogin'))}
+
+function hasInput(){return !!($('topic').value.trim()||$('ctx').value.trim())}
+
+function status(kind,msg,stop){
+  var el=$('st-'+kind);el.hidden=false;
+  el.firstElementChild.textContent=msg;
+  el.lastElementChild.hidden=!stop;
+}
+function hideStatus(kind){$('st-'+kind).hidden=true}
+function errCopy(e){
+  var c=e&&e.code;
+  if(c==='no_credits')return "You're out of credits for today. They refill overnight.";
+  if(c==='human_check_failed')return 'Finish the human check below the button, then try again.';
+  if(c==='ai_failed')return "The writer had a hiccup, and you weren't charged. Press the button to try again.";
+  if(c==='no_input')return NO_INPUT;
+  if(c==='network')return "Couldn't reach the server. Check your internet and try again.";
+  return 'Something broke on my end. Press the button to try again.';
+}
+function strList(a,max){
+  return (Array.isArray(a)?a:[]).filter(function(x){return typeof x==='string'&&x.trim()}).map(function(x){return x.trim()}).slice(0,max);
+}
+
+/* ---------- Read the video first (the brief) ---------- */
+var briefCache={key:'',val:null};
+function searchOn(){return canSearch&&$('useSearch').checked}
+function briefKey(){return [topic(),$('ctx').value.trim(),$('plat').value,$('lang').value,$('tone').value,searchOn()?'1':'0'].join('|')}
+function cleanBrief(d){
+  if(!d||typeof d!=='object'||Array.isArray(d))return null;
+  var str=function(x){return typeof x==='string'?x.trim():''};
+  var b={summary:str(d.summary),audience:str(d.audience),angle:str(d.angle),tension:str(d.tension),promise:str(d.promise),
+    specifics:strList(d.specifics,6),avoid:strList(d.avoid,5),missing:strList(d.missing,3),trends:strList(d.trend_notes,4),sources:[]};
+  (Array.isArray(d.sources)?d.sources:[]).slice(0,4).forEach(function(x){
+    if(x&&typeof x.url==='string'&&/^https:\/\//i.test(x.url.trim()))b.sources.push({url:x.url.trim(),title:str(x.title)||x.url.trim()});
+  });
+  if(!b.summary&&!b.audience&&!b.tension)return null;
+  return b;
+}
+function askMore(q){
+  var el=$('ctx'),v=el.value.replace(/\s+$/,'');
+  el.value=(v?v+'\n':'')+q+' ';
+  el.focus();
+  try{el.setSelectionRange(el.value.length,el.value.length)}catch(e){}
+  try{el.scrollIntoView({block:'center',behavior:'smooth'})}catch(e){}
+  syncBrief();
+}
+function row(box,label,text){
+  if(!text)return;
+  var d=h('div');d.appendChild(h('b',null,label));d.appendChild(h('span',null,text));box.appendChild(d);
+}
+function showBrief(b){
+  var p=$('briefPanel');clear(p);p.hidden=false;
+  p.appendChild(h('h2','sc-title','Here\'s what I got from your video'));
+  if(b.summary)p.appendChild(h('p','brief-sum',b.summary));
+  var rows=h('div','brief-rows');
+  row(rows,'Who\'s watching',b.audience);
+  row(rows,'Your angle',b.angle);
+  row(rows,'Why they\'ll stay',b.tension);
+  row(rows,'What it delivers',b.promise);
+  if(rows.childNodes.length)p.appendChild(rows);
+  if(b.specifics.length){
+    var s=h('div');s.appendChild(h('h3',null,'Details I\'ll build on'));
+    var chips=h('div','chips');b.specifics.forEach(function(x){chips.appendChild(h('span','chip',x))});
+    s.appendChild(chips);p.appendChild(s);
+  }
+  if(b.trends.length||b.sources.length){
+    var t=h('div');t.appendChild(h('h3',null,'What Google says people care about'));
+    if(b.trends.length){var ul=h('ul','plain');b.trends.forEach(function(x){ul.appendChild(h('li',null,x))});t.appendChild(ul)}
+    if(b.sources.length){
+      var sl=h('ul','srcs');
+      b.sources.forEach(function(x){
+        var li=h('li');var a=h('a',null,x.title);a.href=x.url;a.target='_blank';a.rel='noopener noreferrer';li.appendChild(a);sl.appendChild(li);
+      });
+      t.appendChild(sl);
+    }
+    p.appendChild(t);
+  }
+  if(b.missing.length){
+    var m=h('div');m.appendChild(h('h3',null,'Tap one and answer it in the box above to make this sharper'));
+    var mc=h('div','chips');
+    b.missing.forEach(function(q){var c=h('button','chip',q);c.type='button';c.addEventListener('click',function(){askMore(q)});mc.appendChild(c)});
+    m.appendChild(mc);p.appendChild(m);
+  }
+  var st=h('p','stale','You changed something since this read. It updates the next time you generate.');
+  st.id='briefStale';st.hidden=true;p.appendChild(st);
+}
+function syncBrief(){
+  var p=$('briefPanel');
+  if(p.hidden)return;
+  var st=$('briefStale');
+  if(st)st.hidden=(briefCache.key===briefKey());
+}
+
+function params(extra){
+  var o={topic:topicEl.value.trim(),ctx:$('ctx').value.trim(),plat:$('plat').value,lang:$('lang').value,tone:$('tone').value};
+  if(extra)Object.keys(extra).forEach(function(k){o[k]=extra[k]});
+  return o;
+}
+async function callGenerate(kind,p,brief,signal){
+  var tok=session?session.access_token:CFG.SUPABASE_KEY;
+  var res;
+  try{
+    res=await fetch(CFG.SUPABASE_URL+'/functions/v1/generate',{
+      method:'POST',signal:signal,
+      headers:{'Content-Type':'application/json',apikey:CFG.SUPABASE_KEY,Authorization:'Bearer '+tok},
+      body:JSON.stringify({kind:kind,params:p,brief:brief||undefined,turnstile:(guestCheck&&guestCheck.token)||undefined,device:deviceId()})
+    });
+  }catch(e){
+    if(e&&e.name==='AbortError')throw {code:'cancelled'};
+    throw {code:'network'};
+  }
+  var data=await res.json().catch(function(){return {}});
+  if(!res.ok)throw {code:data.error||'failed',status:res.status};
+  return data;
+}
+async function run(kind,extra,onOk){
+  if(ctl[kind])ctl[kind].abort();
+  var c=new AbortController();ctl[kind]=c;
+  status(kind,'Reading your video...',true);
+  var key=briefKey();
+  var cached=(briefCache.key===key&&briefCache.val)?briefCache.val:null;
+  var t=setTimeout(function(){if(ctl[kind]===c)status(kind,'Thinking it through...',true)},5000);
+  var t2=setTimeout(function(){if(ctl[kind]===c)status(kind,'Writing...',true)},11000);
+  try{
+    var r=await callGenerate(kind,params(extra),cached,c.signal);
+    clearTimeout(t);clearTimeout(t2);
+    if(ctl[kind]!==c)return;
+    var b=r.brief?cleanBrief(r.brief):null;
+    if(b){briefCache={key:key,val:b};showBrief(b)}else if(cached)showBrief(cached);
+    onOk(r.result);
+    if(typeof r.credits==='number'){cr.left=r.credits;cr.day=istDay()}
+    else if(!cr.member){markTrial();if(guestCheck)guestCheck.reset()}
+    renderCredits();
+    if(cr.member)loadHistory();
+    hideStatus(kind);
+  }catch(e){
+    clearTimeout(t);clearTimeout(t2);
+    if(ctl[kind]!==c)return;
+    if(e&&e.code==='cancelled'){hideStatus(kind);return}
+    if(e&&e.code==='login_required'){markTrial();renderCredits();status(kind,"You've used your free try. Log in and you get 15 credits every day.",false);openLogin();return}
+    if(e&&e.code==='no_credits'){loadProfile()}
+    if(guestCheck)guestCheck.reset();
+    status(kind,errCopy(e),false);
+  }
+}
+
+function emptyState(ul,title,body){
+  clear(ul);
+  var li=h('li','empty');li.appendChild(h('b',null,title));li.appendChild(document.createTextNode(body));ul.appendChild(li);
+}
+var EXAMPLE_HOOKS=[
+  "I filmed the 5am mornings where I did absolutely nothing.",
+  "If you can't get out of bed, don't copy anyone's 5am routine. Watch this first.",
+  "A week of 5am alarms, and the only part I'd tell you to steal."
+];
+function renderHookEmpty(){
+  var ul=$('hookList');
+  emptyState(ul,'No hooks yet','Fill in the boxes above, then press the pink button. I read what you wrote first, then write hooks that only make sense for your video.');
+  if(isDefault()){
+    EXAMPLE_HOOKS.forEach(function(t){
+      var li=h('li','card');
+      li.appendChild(h('p','hook-text',t));
+      var m=h('div','meta');m.appendChild(h('span','tag','Example'));m.appendChild(h('span','mono','for the 5am video above'));
+      li.appendChild(m);ul.appendChild(li);
+    });
+  }
+}
+function renderEmpties(){
+  if(!aiDone.hooks)renderHookEmpty();
+  emptyState($('capList'),'No captions yet','Press the pink button on this tab and I\'ll write four, each from a different angle on your video.');
+  clear($('tagGroups'));$('tagGroups').appendChild(h('div','empty')).appendChild(h('b',null,'No hashtags yet'));
+  $('tagGroups').firstChild.appendChild(document.createTextNode('Press the pink button and I\'ll pick tags that fit your audience, not just the topic words.'));
+  emptyState($('ideaList'),'No ideas yet','Press the pink button and I\'ll suggest ten follow-ups that build on your video.');
+  var so=$('scriptOut');clear(so);
+  var e=h('div','empty');e.appendChild(h('b',null,'No script yet'));
+  e.appendChild(document.createTextNode('Press Write my script and you\'ll get it beat by beat, with what to say and what to show on screen.'));
+  so.appendChild(e);
+}
+
+/* ---------- Hooks ---------- */
+var STYLE_NAME={curiosity:'Curiosity',shock:'Warning',story:'Story',contrarian:'Contrarian',howto:'How-to',fomo:'FOMO'};
+var STYLE_DESC={
+  mix:'A bit of everything, with the best ones first.',
+  curiosity:'Makes people need the answer. Works nearly everywhere.',
+  shock:'A loud claim or a warning. Hard to scroll past.',
+  story:'Drops people into the middle of something so they have to stay.',
+  contrarian:'Disagrees with what everyone says. People love an argument.',
+  howto:'Promises one small, clear win.',
+  fomo:'Makes skipping your video feel like a mistake.'
+};
+var PLAT_TIP={
+  reels:['Reels, Shorts, TikTok. ','Say it out loud in the first two seconds and put it on screen too. A lot of people watch on mute.'],
+  youtube:['YouTube. ','Promise the payoff in the first eight seconds, then give a quick peek at the result before you explain anything.'],
+  linkedin:['LinkedIn. ','Only the first two lines of the post show before "see more", so make line one work on its own.'],
+  x:['X. ','Keep the hook under 200 characters so the post lands in one hit.']
+};
+function normStyle(s){
+  s=String(s||'').toLowerCase().replace(/[^a-z]/g,'');
+  if(s==='warning')return 'shock';
+  return STYLE_NAME[s]?s:'';
+}
+
+/* ---------- Saving: your account when logged in, this browser for guests ---------- */
+var saved=[];   /* {id?: string, text: string}. An id means the item lives in your account. */
+var histDocs=[];
+function localSaved(){try{var r=localStorage.getItem('reelgod.saved');if(r){var a=JSON.parse(r);if(Array.isArray(a))return a.filter(function(x){return typeof x==='string'&&x})}}catch(e){}return []}
+function storeLocal(){try{localStorage.setItem('reelgod.saved',JSON.stringify(saved.map(function(x){return x.text})))}catch(e){}}
+function savedTexts(){return saved.map(function(x){return x.text})}
+function setNotes(){
+  $('savedNote').textContent=cr.member
+    ?'Saved to your account, so they follow you to any device you log in on.'
+    :"Saved in this browser only, so they're gone if you clear it. Log in to keep them for good.";
+  renderHistory();
+}
+async function loadSaved(){
+  if(!cr.member||!sb){saved=localSaved().map(function(t){return {text:t}});renderSaved();setNotes();return}
+  var local=localSaved();
+  if(local.length){
+    var have=await sb.from('saved_hooks').select('body').limit(200);
+    var seen={};(have.data||[]).forEach(function(r){seen[r.body]=1});
+    var rows=local.filter(function(t){return !seen[t]}).map(function(t){return {user_id:session.user.id,body:t}});
+    if(rows.length){var ins=await sb.from('saved_hooks').insert(rows);if(!ins.error)toast('Moved your saved hooks to your account')}
+    if(!ins||!ins.error)try{localStorage.removeItem('reelgod.saved')}catch(e){}
+  }
+  var r=await sb.from('saved_hooks').select('id,body').order('created_at',{ascending:false}).limit(200);
+  saved=(r.data||[]).map(function(x){return {id:x.id,text:x.body}});
+  renderSaved();setNotes();
+}
+async function addSaved(text){
+  if(savedTexts().indexOf(text)!==-1){toast('Already saved');return}
+  if(cr.member&&sb){
+    var r=await sb.from('saved_hooks').insert({user_id:session.user.id,body:text,platform:$('plat').value}).select('id').single();
+    if(r.error){toast("Couldn't save that one");return}
+    saved.unshift({id:r.data.id,text:text});renderSaved();toast('Saved');
+  }else{saved.unshift({text:text});storeLocal();renderSaved();toast('Saved')}
+}
+async function removeSaved(i){
+  var it=saved[i];if(!it)return;
+  if(it.id&&sb){
+    var r=await sb.from('saved_hooks').delete().eq('id',it.id);
+    if(r.error){toast("Couldn't remove that one");return}
+  }
+  saved.splice(i,1);
+  if(!it.id)storeLocal();
+  renderSaved();
+}
+async function loadHistory(){
+  if(!cr.member||!sb){histDocs=[];renderHistory();return}
+  var r=await sb.from('generations').select('id,kind,input,output,created_at').order('created_at',{ascending:false}).limit(30);
+  histDocs=(r.data||[]).map(function(x){
+    var i=x.input||{};
+    return {id:x.id,v:{kind:x.kind,topic:i.topic,ctx:i.ctx,plat:i.plat,lang:i.lang,tone:i.tone,len:i.len,createdAt:x.created_at,payload:x.output}};
+  });
+  renderHistory();
+}
+
+/* ---------- History ---------- */
+var KIND_NAME={hooks:'Hooks',script:'Script',captions:'Captions',tags:'Hashtags',ideas:'Ideas'};
+function previewOf(v){
+  var p=v.payload;
+  try{
+    if(v.kind==='hooks')return String(p[0].hook||'');
+    if(v.kind==='script')return String(p.title||'');
+    if(v.kind==='captions')return String(p[0]).slice(0,140);
+    if(v.kind==='ideas')return String(p[0].idea||'');
+    if(v.kind==='tags')return (p.mid||[]).concat(p.niche||[]).slice(0,4).join(' ');
+  }catch(e){}
+  return '';
+}
+function fmtDate(t){
+  try{return new Date(t).toLocaleString([],{day:'numeric',month:'short',hour:'numeric',minute:'2-digit'})}catch(e){return ''}
+}
+function setSel(id,val){
+  var el=$(id);if(!el||typeof val!=='string')return;
+  for(var i=0;i<el.options.length;i++){if(el.options[i].value===val||el.options[i].text===val){el.selectedIndex=i;return}}
+}
+function openHistory(it){
+  var v=it.v||{};
+  topicEl.value=String(v.topic||'');$('ctx').value=String(v.ctx||'');
+  setSel('plat',v.plat);setSel('lang',v.lang);setSel('tone',v.tone);
+  if(v.kind==='script'&&v.len)setSel('sLen',String(v.len));
+  renderTip();
+  try{
+    if(v.kind==='hooks')applyHooks(v.payload);
+    else if(v.kind==='script')applyScript(v.payload,v.len||30);
+    else if(v.kind==='captions')applyCaptions(v.payload);
+    else if(v.kind==='tags')applyTags(v.payload);
+    else if(v.kind==='ideas')applyIdeas(v.payload);
+    else throw 0;
+  }catch(e){toast("Couldn't open that one");return}
+  $('briefPanel').hidden=true;
+  onInputs();
+  setTab(v.kind);
+  try{$('tabs').scrollIntoView({behavior:'smooth',block:'start'})}catch(e){}
+}
+function renderHistory(){
+  var ul=$('histList');if(!ul)return;
+  if(!cr.member){
+    emptyState(ul,'Log in to keep a history','Your hook lists, scripts, captions, hashtags and ideas are saved to your account so you can open them again later. Your results still show on their own tabs while you work.');
+    return;
+  }
+  if(!histDocs.length){
+    emptyState(ul,'Nothing here yet','Every hook list, script, caption set, hashtag set and idea list you generate lands here, so you can open it again later.');
+    return;
+  }
+  clear(ul);
+  histDocs.forEach(function(it){
+    var v=it.v;
+    var li=h('li','card');
+    var top=h('div','meta');
+    top.appendChild(h('span','tag',KIND_NAME[v.kind]||'Saved'));
+    top.appendChild(h('span','mono',fmtDate(v.createdAt)));
+    li.appendChild(top);
+    var t=h('p','sc-say',String(v.topic||'Untitled'));t.style.fontWeight='800';li.appendChild(t);
+    var pv=previewOf(v);if(pv)li.appendChild(h('p','why',pv));
+    var act=h('div','actions');act.style.marginLeft='0';
+    act.appendChild(btn('Open','ghost small',function(){openHistory(it)}));
+    act.appendChild(btn('Delete','ghost small',function(){
+      sb.from('generations').delete().eq('id',it.id).then(function(r){if(r.error)toast("Couldn't delete that one");else loadHistory()});
+    }));
+    li.appendChild(act);
+    ul.appendChild(li);
+  });
+}
+
+function toScript(text){
+  $('sHook').value=text;
+  setTab('script');
+  try{$('tabs').scrollIntoView({behavior:'smooth',block:'start'})}catch(e){}
+  if(!$('genBtn').disabled)genScript();
+}
+
+function renderSaved(){
+  var ul=$('savedList');clear(ul);
+  if(!saved.length){
+    ul.appendChild(h('li','mono','Nothing saved yet. Hit Save on any hook you like.'));
+    $('copyAllSaved').hidden=true;return;
+  }
+  $('copyAllSaved').hidden=false;
+  saved.forEach(function(it,i){
+    var s=it.text;
+    var li=h('li','saved-row');
+    li.appendChild(h('span',null,s));
+    li.appendChild(btn('Copy','ghost small',function(){copy(s)}));
+    li.appendChild(btn('Script','ghost small',function(){toScript(s)}));
+    li.appendChild(btn('Remove','ghost small',function(){removeSaved(i)}));
+    ul.appendChild(li);
+  });
+}
+
+function showHooks(items){
+  var ul=$('hookList');clear(ul);
+  items.forEach(function(it){
+    var li=h('li','card');
+    li.appendChild(h('p','hook-text',it.text));
+    if(it.why)li.appendChild(h('p','why',it.why));
+    var meta=h('div','meta');
+    if(it.k)meta.appendChild(h('span','tag',STYLE_NAME[it.k]));
+    meta.appendChild(h('span','mono','about '+(words(it.text)/2.8).toFixed(1)+' sec out loud'));
+    var act=h('div','actions');
+    act.appendChild(btn('Copy','ghost small',function(){copy(it.text)}));
+    act.appendChild(btn('Save','ghost small',function(){addSaved(it.text)}));
+    act.appendChild(btn('Script','ghost small',function(){toScript(it.text)}));
+    meta.appendChild(act);
+    li.appendChild(meta);
+    ul.appendChild(li);
+  });
+}
+function renderTip(){
+  var tp=PLAT_TIP[$('plat').value];
+  var tip=$('hTip');clear(tip);
+  tip.appendChild(h('b',null,tp[0]));tip.appendChild(document.createTextNode(tp[1]));
+}
+function applyHooks(data){
+  var items=(Array.isArray(data)?data:[]).filter(function(x){return x&&typeof x.hook==='string'&&x.hook.trim()}).slice(0,8).map(function(x){
+    return {k:normStyle(x.style),text:x.hook.trim(),why:typeof x.why==='string'?x.why.trim():''};
+  });
+  if(!items.length)throw {code:'invalid_json'};
+  showHooks(items);
+  aiDone.hooks=true;
+}
+function genHooks(){
+  if(!hasInput()){status('hooks',NO_INPUT,false);return}
+  if(!gate('hooks'))return;
+  var style=$('hStyle').value;
+  $('hDesc').textContent=STYLE_DESC[style];
+  run('hooks',{style:style},function(data){applyHooks(data)});
+}
+
+/* ---------- Script ---------- */
+function bracketed(el,text){
+  text.split(/(\[[^\]]+\])/).forEach(function(p){
+    if(!p)return;
+    if(p.charAt(0)==='['&&p.charAt(p.length-1)===']')el.appendChild(h('mark',null,p));
+    else el.appendChild(document.createTextNode(p));
+  });
+}
+function cleanScript(d){
+  if(!d||!Array.isArray(d.sections))throw {code:'invalid_json'};
+  var s=d.sections.filter(function(x){return x&&typeof x.say==='string'&&x.say.trim()}).map(function(x){
+    return {label:String(x.label||'Part').trim(),seconds:Math.max(1,Math.round(Number(x.seconds)||5)),say:x.say.trim(),show:typeof x.show==='string'?x.show.trim():''};
+  });
+  if(s.length<2)throw {code:'invalid_json'};
+  return {title:(typeof d.title==='string'&&d.title.trim())?d.title.trim():'Your script',sections:s};
+}
+function scriptText(sc,spokenOnly){
+  var t=0,out=[];
+  sc.sections.forEach(function(p){
+    if(spokenOnly){out.push(p.say);}
+    else{
+      out.push('['+mmss(t)+' - '+mmss(t+p.seconds)+'] '+p.label.toUpperCase()+'\nSay: '+p.say+(p.show?'\nShow: '+p.show:''));
+    }
+    t+=p.seconds;
+  });
+  return (spokenOnly?'':sc.title+'\n\n')+out.join('\n\n');
+}
+function renderScript(sc,target){
+  var out=$('scriptOut');clear(out);
+  var total=0,spoken=0,hasBr=false;
+  sc.sections.forEach(function(p){total+=p.seconds;spoken+=words(p.say);if(/\[[^\]]+\]/.test(p.say+p.show))hasBr=true});
+  var head=h('div','card');
+  head.appendChild(h('h2','sc-title',sc.title));
+  head.appendChild(h('div','mono','Planned '+mmss(total)+'. About '+Math.round(spoken/2.8)+' sec of talking at a normal pace. You asked for '+mmss(target)+'.'));
+  if(hasBr){
+    var n=h('p','why');n.appendChild(document.createTextNode('The highlighted '));n.appendChild(h('mark',null,'[brackets]'));
+    n.appendChild(document.createTextNode(' are things only you know. Fill them in before you film.'));head.appendChild(n);
+  }
+  var act=h('div','actions');act.style.marginLeft='0';
+  act.appendChild(btn('Copy whole script','ghost small',function(){copy(scriptText(sc,false),'Copied script')}));
+  act.appendChild(btn('Copy just the spoken lines','ghost small',function(){copy(scriptText(sc,true),'Copied spoken lines')}));
+  head.appendChild(act);
+  out.appendChild(head);
+  var ul=h('ul','list');ul.style.marginTop='14px';
+  var t=0;
+  sc.sections.forEach(function(p){
+    var li=h('li','card sc-part');
+    var rw=h('div','row');
+    rw.appendChild(h('span','tag',p.label));
+    rw.appendChild(h('span','mono',mmss(t)+' to '+mmss(t+p.seconds)));
+    li.appendChild(rw);
+    var say=h('p','sc-say');bracketed(say,p.say);li.appendChild(say);
+    if(p.show){var sh=h('p','sc-show');sh.appendChild(h('b',null,'Show'));bracketed(sh,p.show);li.appendChild(sh)}
+    ul.appendChild(li);
+    t+=p.seconds;
+  });
+  out.appendChild(ul);
+}
+function applyScript(data,len){renderScript(cleanScript(data),len)}
+function genScript(){
+  if(!hasInput()&&!$('sHook').value.trim()){status('script',NO_INPUT,false);return}
+  if(!gate('script'))return;
+  var len=parseInt($('sLen').value,10)||30;
+  run('script',{len:len,fmt:$('sFmt').value,hook:$('sHook').value.trim()},function(data){applyScript(data,len)});
+}
+
+/* ---------- Captions ---------- */
+function showCaptions(list){
+  var ul=$('capList');clear(ul);
+  list.forEach(function(text){
+    var li=h('li','card');
+    li.appendChild(h('p','cap',text));
+    var act=h('div','actions');act.style.marginLeft='0';
+    act.appendChild(btn('Copy caption','ghost small',function(){copy(text)}));
+    li.appendChild(act);ul.appendChild(li);
+  });
+}
+function applyCaptions(data){
+  var list=strList(data,4);
+  if(list.length<2)throw {code:'invalid_json'};
+  showCaptions(list);
+}
+function genCaptions(){
+  if(!hasInput()){status('captions',NO_INPUT,false);return}
+  if(!gate('captions'))return;
+  run('captions',{},function(data){applyCaptions(data)});
+}
+
+/* ---------- Hashtags ---------- */
+var tagSets=null;
+function showTags(sets){
+  tagSets=sets;
+  var box=$('tagGroups');clear(box);
+  [['Huge and crowded','broad'],['Mid-size','mid'],['Small and specific','niche']].forEach(function(g){
+    var wrap=h('div','group');wrap.appendChild(h('h3',null,g[0]));
+    var chips=h('div','chips');
+    sets[g[1]].forEach(function(tg){
+      var c=h('button','chip',tg);c.type='button';c.addEventListener('click',function(){copy(tg,'Copied '+tg)});chips.appendChild(c);
+    });
+    wrap.appendChild(chips);box.appendChild(wrap);
+  });
+}
+function cleanTags(a){
+  return strList(a,6).map(function(x){return '#'+x.replace(/[#\s]+/g,'').toLowerCase()}).filter(function(x){return x.length>1});
+}
+function applyTags(d){
+  var sets={broad:cleanTags(d&&d.broad),mid:cleanTags(d&&d.mid),niche:cleanTags(d&&d.niche)};
+  if(sets.broad.length+sets.mid.length+sets.niche.length<5)throw {code:'invalid_json'};
+  showTags(sets);
+}
+function genTags(){
+  if(!hasInput()){status('tags',NO_INPUT,false);return}
+  if(!gate('tags'))return;
+  run('tags',{},function(d){applyTags(d)});
+}
+function mixTags(){
+  var s=tagSets;if(!s)return '';
+  return s.broad.slice(0,1).concat(s.mid.slice(0,2),s.niche.slice(0,2)).join(' ');
+}
+
+/* ---------- Ideas ---------- */
+function showIdeas(list){
+  var ul=$('ideaList');clear(ul);
+  list.forEach(function(it){
+    var li=h('li','card idea');
+    var rw=h('div','row');
+    rw.appendChild(h('p',null,it.idea));
+    rw.appendChild(h('span','tag',it.format));
+    li.appendChild(rw);
+    if(it.note)li.appendChild(h('p','why',it.note));
+    ul.appendChild(li);
+  });
+}
+function applyIdeas(data){
+  var fm={video:'Video',carousel:'Carousel',textpost:'Text post',series:'Series'};
+  var list=(Array.isArray(data)?data:[]).filter(function(x){return x&&typeof x.idea==='string'&&x.idea.trim()}).slice(0,10).map(function(x){
+    var f=fm[String(x.format||'').toLowerCase().replace(/[^a-z]/g,'')]||'Video';
+    return {idea:x.idea.trim(),format:f,note:typeof x.note==='string'?x.note.trim():''};
+  });
+  if(list.length<3)throw {code:'invalid_json'};
+  showIdeas(list);
+}
+function genIdeas(){
+  if(!hasInput()){status('ideas',NO_INPUT,false);return}
+  if(!gate('ideas'))return;
+  run('ideas',{},function(data){applyIdeas(data)});
+}
+
+/* ---------- Timing ---------- */
+var TIMES={
+  instagram:{wd:[[11,13],[19,21]],we:[[10,12]]},
+  tiktok:{wd:[[18,22]],we:[[18,22]]},
+  shorts:{wd:[[17,20]],we:[[9,11]]},
+  linkedin:{wd:[[8,10],[17,18]],we:[]},
+  x:{wd:[[8,10],[12,13]],we:[]}
+};
+function fmtH(h24){var s=h24%24;return (s<10?'0':'')+s+':00'}
+function winText(w){return w.length?w.map(function(r){return fmtH(r[0])+' to '+fmtH(r[1])}).join(', '):'Low priority. Skip it or reuse a weekday post.'}
+function bar(label,windows){
+  var wrap=h('div');
+  var lb=h('div','bar-label');lb.appendChild(h('div',null,label));lb.appendChild(h('span',null,winText(windows)));wrap.appendChild(lb);
+  var cells=h('div','cells');cells.setAttribute('role','img');cells.setAttribute('aria-label',label+': '+winText(windows));
+  for(var i=0;i<24;i++){
+    var on=windows.some(function(r){return i>=r[0]&&i<r[1]});
+    cells.appendChild(h('div','cell'+(on?' on':'')));
+  }
+  wrap.appendChild(cells);
+  var ax=h('div','axis');['0:00','6:00','12:00','18:00','24:00'].forEach(function(x){ax.appendChild(h('span','mono',x))});
+  wrap.appendChild(ax);
+  return wrap;
+}
+function renderTiming(){
+  var d=TIMES[$('pPlat').value],box=$('timeBars');clear(box);
+  box.appendChild(bar('Weekdays',d.wd));
+  box.appendChild(bar('Weekends',d.we));
+  var plan=$('timePlan');clear(plan);
+  ['These are common starting windows, not promises. Your own analytics beat any chart.',
+   'For two weeks, post at three different times inside these windows and keep everything else the same.',
+   'Whichever slot gets the most views in the first hour, stick with it for a month.'
+  ].forEach(function(x){plan.appendChild(h('li',null,x))});
+}
+
+/* ---------- wiring ---------- */
+var active='hooks';
+var GEN={hooks:genHooks,script:genScript,captions:genCaptions,tags:genTags,ideas:genIdeas,timing:renderTiming,history:function(){setTab('hooks');genHooks()}};
+var GEN_LABEL={hooks:'Give me hooks',script:'Write my script',captions:'Write captions',tags:'Find hashtags',ideas:'Get ideas',timing:'Show me the times'};
+
+var tabs=Array.prototype.slice.call(document.querySelectorAll('.tab'));
+function setTab(name,focus){
+  active=name;
+  tabs.forEach(function(b){
+    var on=b.getAttribute('data-tab')===name;
+    b.setAttribute('aria-selected',on?'true':'false');
+    b.tabIndex=on?0:-1;
+    if(on&&focus)b.focus();
+    $('panel-'+b.getAttribute('data-tab')).hidden=!on;
+  });
+  var k=name==='history'?'hooks':name;
+  $('genBtn').textContent=GEN_LABEL[k]+(COST[k]?' · '+COST[k]+(COST[k]>1?' credits':' credit'):'');
+}
+tabs.forEach(function(b,i){
+  b.addEventListener('click',function(){setTab(b.getAttribute('data-tab'))});
+  b.addEventListener('keydown',function(e){
+    var n=null;
+    if(e.key==='ArrowRight')n=tabs[(i+1)%tabs.length];
+    else if(e.key==='ArrowLeft')n=tabs[(i-1+tabs.length)%tabs.length];
+    if(n){e.preventDefault();setTab(n.getAttribute('data-tab'),true)}
+  });
+});
+['hooks','script','captions','tags','ideas'].forEach(function(kind){
+  var el=$('st-'+kind);
+  el.lastElementChild.addEventListener('click',function(){if(ctl[kind])ctl[kind].abort()});
+});
+
+$('topicForm').addEventListener('submit',function(e){e.preventDefault();GEN[active]()});
+function onInputs(){syncBrief();if(!aiDone.hooks)renderHookEmpty()}
+['topic','ctx'].forEach(function(id){$(id).addEventListener('input',onInputs)});
+['plat','lang','tone','useSearch'].forEach(function(id){$(id).addEventListener('change',syncBrief)});
+$('plat').addEventListener('change',renderTip);
+$('hStyle').addEventListener('change',function(){$('hDesc').textContent=STYLE_DESC[$('hStyle').value]});
+$('pPlat').addEventListener('change',renderTiming);
+$('tMix').addEventListener('click',function(){var m=mixTags();if(m)copy(m,'Copied your 5');else toast('Find hashtags first')});
+$('tAll').addEventListener('click',function(){var s=tagSets;if(s)copy(s.broad.concat(s.mid,s.niche).join(' '),'Copied all tags');else toast('Find hashtags first')});
+$('copyAllSaved').addEventListener('click',function(){copy(savedTexts().join('\n'),'Copied all saved hooks')});
+function onSession(s){
+  session=s||null;
+  cr.member=!!session;
+  if(!session){cr.left=0;cr.day='';histDocs=[]}
+  else{$('loginPanel').hidden=true}
+  ['hooks','script','captions','tags','ideas'].forEach(hideStatus);
+  renderCredits();
+  if(session){loadProfile();loadSaved();loadHistory()}else{loadSaved()}
+  setNotes();
+}
+function loginMsg(t){$('loginMsg').textContent=t}
+$('loginClose').addEventListener('click',function(){$('loginPanel').hidden=true});
+$('loginGoogle').addEventListener('click',function(){
+  if(!sb){loginMsg("The site isn't connected to its server yet.");return}
+  sb.auth.signInWithOAuth({provider:'google',options:{redirectTo:location.origin+location.pathname}}).then(function(r){
+    if(r&&r.error)loginMsg("Couldn't start Google login. Try again in a minute.");
+  });
+});
+$('emailForm').addEventListener('submit',function(e){
+  e.preventDefault();
+  if(!sb){loginMsg("The site isn't connected to its server yet.");return}
+  var email=$('loginEmail').value.trim();
+  if(!email)return;
+  if(CFG.TURNSTILE_SITEKEY&&!(loginCheck&&loginCheck.token)){loginMsg('Finish the human check first.');return}
+  var b=$('emailBtn');b.disabled=true;loginMsg('Sending...');
+  var o={emailRedirectTo:location.origin+location.pathname};
+  if(loginCheck&&loginCheck.token)o.captchaToken=loginCheck.token;
+  sb.auth.signInWithOtp({email:email,options:o}).then(function(r){
+    b.disabled=false;
+    if(loginCheck)loginCheck.reset();
+    loginMsg(r.error?"Couldn't send that. Check the address and try again in a minute.":'Check your email and tap the link. It opens ReelGod and logs you in.');
+  });
+});
+setInterval(function(){
+  if(cr.member&&cr.day&&cr.day<istDay()){cr.left=DAILY;cr.day=istDay()}
+  renderCredits();
+},60000);
+
+mountGuestCheck();
+loadSaved();
+renderCredits();
+$('hDesc').textContent=STYLE_DESC.mix;
+renderTip();renderEmpties();renderTiming();setTab('hooks');
+setNotes();
+if(sb){
+  sb.auth.onAuthStateChange(function(ev,s){setTimeout(function(){onSession(s)},0)});
+  sb.auth.getSession().then(function(r){onSession(r.data&&r.data.session)});
+}
+})();
+</script>
+<script>
+(function(){
+var sheet=document.getElementById('sheet'),body=document.getElementById('sheetBody'),card=document.getElementById('sheetCard'),last=null;
+function openSheet(name,fromHash){
+  var t=document.getElementById('sh-'+name);if(!t)return;
+  body.innerHTML='';body.appendChild(t.content.cloneNode(true));
+  last=document.activeElement;sheet.hidden=false;card.focus();sheet.scrollTop=0;
+  if(!fromHash){try{location.hash=name}catch(e){}}
+}
+function closeSheet(){
+  sheet.hidden=true;
+  try{history.replaceState(null,'',location.pathname+location.search)}catch(e){try{location.hash=''}catch(e2){}}
+  if(last&&last.focus)last.focus();
+}
+document.querySelectorAll('[data-sheet]').forEach(function(b){b.addEventListener('click',function(){openSheet(b.getAttribute('data-sheet'))})});
+document.querySelectorAll('[data-goto]').forEach(function(b){b.addEventListener('click',function(){
+  var tab=document.getElementById('tab-'+b.getAttribute('data-goto'));
+  if(tab){tab.click();tab.scrollIntoView({behavior:'smooth',block:'center'})}
+})});
+document.getElementById('sheetClose').addEventListener('click',closeSheet);
+sheet.addEventListener('click',function(e){if(e.target===sheet)closeSheet()});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!sheet.hidden)closeSheet()});
+function fromHash(){var h=(location.hash||'').slice(1);if(['about','credits','privacy','terms','contact'].indexOf(h)>-1)openSheet(h,true);else if(!sheet.hidden&&!h)sheet.hidden=true}
+window.addEventListener('hashchange',fromHash);fromHash();
+})();
+</script>
+</body>
+</html>
