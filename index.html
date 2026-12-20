@@ -5,6 +5,17 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>ReelGod</title>
 <meta name="description" content="Hooks, timed scripts, captions, hashtags and ideas that fit your actual video. Free daily credits.">
+<link rel="canonical" href="https://reelgod.in/">
+<meta name="theme-color" content="#FFD93D">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ReelGod">
+<meta property="og:url" content="https://reelgod.in/">
+<meta property="og:title" content="ReelGod: hooks that fit your actual video">
+<meta property="og:description" content="Hooks, timed scripts, captions, hashtags and ideas that fit your actual video. Free daily credits.">
+<meta property="og:image" content="https://reelgod.in/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%277%27 fill=%27%23FFD93D%27/%3E%3Cpath d=%27M20 8v13a5.5 5.5 0 0 1-11 0v-1%27 fill=%27none%27 stroke=%27%2315120E%27 stroke-width=%273.2%27 stroke-linecap=%27round%27/%3E%3C/svg%3E">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=DM+Sans:wght@400;500;700;800&family=JetBrains+Mono:wght@500&display=swap">
 <style>
@@ -78,6 +89,7 @@ input::placeholder,textarea::placeholder{color:var(--muted)}
 .btn.ghost{background:var(--surface);color:var(--ink)}
 .btn.small{min-height:38px;padding:0 13px;font-size:.88rem}
 .btn:hover{filter:brightness(1.05)}
+.btn:disabled{opacity:.55;cursor:wait;filter:none}
 .btn.primary:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--shadow)}
 .btn.ghost:active{transform:translateY(1px)}
 :focus-visible{outline:3px solid var(--ink);outline-offset:2px}
@@ -222,14 +234,14 @@ span.chip:hover{background:var(--field);color:var(--ink)}
 </style>
 </head>
 <body>
-
+ 
 <div class="ticker" aria-hidden="true">
   <div class="ticker-track">
     <div class="grp"><span>Stop the scroll</span><span>Wait for it</span><span>Watch till the end</span><span>Save this for later</span><span>Send this to your friend</span><span>Part 2 if this blows up</span></div>
     <div class="grp"><span>Stop the scroll</span><span>Wait for it</span><span>Watch till the end</span><span>Save this for later</span><span>Send this to your friend</span><span>Part 2 if this blows up</span></div>
   </div>
 </div>
-
+ 
 <div class="wrap">
   <header class="top">
     <div class="brand">
@@ -238,7 +250,7 @@ span.chip:hover{background:var(--field);color:var(--ink)}
     </div>
     <div class="credit" id="credit"></div>
   </header>
-
+ 
   <div class="auth-wrap" id="loginPanel" hidden>
     <div class="auth-card" role="dialog" aria-modal="true" aria-labelledby="loginTitle" tabindex="-1" id="authCard">
       <button class="auth-x" type="button" id="loginClose" aria-label="Close">&times;</button>
@@ -281,10 +293,10 @@ span.chip:hover{background:var(--field);color:var(--ink)}
       </div>
     </div>
   </div>
-
+ 
     <h1>Don't waste your first <span class="swipe">three seconds.</span></h1>
   <p class="lede">Tell me what your video is about and who's going to watch it. I read what you wrote first, work out what would make that crowd stop and stay, and only then write. No fill-in-the-blank templates.</p>
-
+ 
   <form class="topic" id="topicForm" autocomplete="off">
     <div class="field">
       <label for="topic">What's the video about?</label>
@@ -333,9 +345,9 @@ span.chip:hover{background:var(--field);color:var(--ink)}
       <span class="hint">This works on whichever tab is open. Hooks, captions and ideas cost 1 credit, a script costs 3, and hashtags and timing are free.</span>
     </div>
   </form>
-
+ 
   <div class="card brief" id="briefPanel" hidden aria-live="polite"></div>
-
+ 
   <div class="tabs" role="tablist" aria-label="Tools" id="tabs">
     <button class="tab" role="tab" id="tab-hooks" data-tab="hooks" aria-selected="true" aria-controls="panel-hooks">Hooks</button>
     <button class="tab" role="tab" id="tab-script" data-tab="script" aria-selected="false" aria-controls="panel-script" tabindex="-1">Script</button>
@@ -345,7 +357,7 @@ span.chip:hover{background:var(--field);color:var(--ink)}
     <button class="tab" role="tab" id="tab-timing" data-tab="timing" aria-selected="false" aria-controls="panel-timing" tabindex="-1">When to post</button>
     <button class="tab" role="tab" id="tab-history" data-tab="history" aria-selected="false" aria-controls="panel-history" tabindex="-1">History</button>
   </div>
-
+ 
   <section id="panel-hooks" role="tabpanel" aria-labelledby="tab-hooks">
     <div class="opts">
       <div class="opt"><label for="hStyle">What kind of hook?</label>
@@ -370,7 +382,7 @@ span.chip:hover{background:var(--field);color:var(--ink)}
       <div style="margin-top:10px"><button class="btn ghost small" type="button" id="copyAllSaved">Copy all of them</button></div>
     </div>
   </section>
-
+ 
   <section id="panel-script" role="tabpanel" aria-labelledby="tab-script" hidden>
     <div class="opts">
       <div class="opt grow"><label for="sHook">Your opening line</label>
@@ -395,13 +407,13 @@ span.chip:hover{background:var(--field);color:var(--ink)}
     <div class="status" id="st-script" role="status" hidden><span></span><button class="btn ghost small" type="button">Stop</button></div>
     <div id="scriptOut"></div>
   </section>
-
+ 
   <section id="panel-captions" role="tabpanel" aria-labelledby="tab-captions" hidden>
     <p class="desc">Four captions, four different angles, and each one ends with something for people to do. They follow the language and voice you picked up top.</p>
     <div class="status" id="st-captions" role="status" hidden><span></span><button class="btn ghost small" type="button">Stop</button></div>
     <ul class="list" id="capList"></ul>
   </section>
-
+ 
   <section id="panel-tags" role="tabpanel" aria-labelledby="tab-tags" hidden>
     <div class="opts">
       <button class="btn ghost" type="button" id="tMix">Copy my 5</button>
@@ -411,13 +423,13 @@ span.chip:hover{background:var(--field);color:var(--ink)}
     <div class="status" id="st-tags" role="status" hidden><span></span><button class="btn ghost small" type="button">Stop</button></div>
     <div class="groups" id="tagGroups"></div>
   </section>
-
+ 
   <section id="panel-ideas" role="tabpanel" aria-labelledby="tab-ideas" hidden>
     <p class="desc">Ten ideas for what to post next, each tied to something in your video or something your audience is stuck on.</p>
     <div class="status" id="st-ideas" role="status" hidden><span></span><button class="btn ghost small" type="button">Stop</button></div>
     <ul class="list" id="ideaList"></ul>
   </section>
-
+ 
   <section id="panel-timing" role="tabpanel" aria-labelledby="tab-timing" hidden>
     <div class="opts">
       <div class="opt"><label for="pPlat">Which platform?</label>
@@ -433,14 +445,14 @@ span.chip:hover{background:var(--field);color:var(--ink)}
     <div class="bars" id="timeBars"></div>
     <ol class="plan" id="timePlan"></ol>
   </section>
-
+ 
   <section id="panel-history" role="tabpanel" aria-labelledby="tab-history" hidden>
     <p class="desc">Everything you've generated, newest first. Open one and your video details come back along with the result, so you can pick up where you left off.</p>
     <ul class="list" id="histList"></ul>
   </section>
-
+ 
   <p class="foot">Everything here is written by AI, so read it out loud once before you film and fix anything that doesn't sound like you. If a line feels weird in your mouth, it'll feel weird on camera too.</p>
-
+ 
   <footer class="site-foot">
     <div>
       <div class="sf-brand">ReelGod</div>
@@ -472,7 +484,7 @@ span.chip:hover{background:var(--field);color:var(--ink)}
     </div>
   </footer>
 </div>
-
+ 
 <div class="sheet" id="sheet" hidden>
   <div class="sheet-card" role="dialog" aria-modal="true" aria-labelledby="sheetTitle" tabindex="-1" id="sheetCard">
     <div id="sheetBody"></div>
@@ -498,7 +510,8 @@ span.chip:hover{background:var(--field);color:var(--ink)}
     <li>Captions: 1 credit</li>
     <li>Ideas: 1 credit</li>
     <li>Script: 3 credits</li>
-    <li>Hashtags and When to post: free</li>
+    <li>Hashtags: free, up to 10 a day</li>
+    <li>When to post: free</li>
   </ul>
   <p>Unused credits don't carry over to the next day.</p>
 </template>
@@ -513,6 +526,10 @@ span.chip:hover{background:var(--field);color:var(--ink)}
   <p>It doesn't sell your data and it doesn't show ads.</p>
   <h3>Accounts</h3>
   <p>If you log in with Google or email, ReelGod keeps your email address and basic profile name to run your account and your daily credits. Guests are limited to one free try, tracked with an anonymous device ID and a scrambled copy of the network address. Those are never shown or sold.</p>
+  <h3>Services that help run ReelGod</h3>
+  <p>Google (the Gemini AI and Google login), Supabase (accounts and saved data), Vercel (hosting) and Cloudflare (a quick check that you're a person, which looks at your network address and browser details). Each of them handles data under its own privacy policy.</p>
+  <h3>Delete your account</h3>
+  <p>Email ReelGodcontact@gmail.com from the address you signed up with and ask. Your account, saved hooks and history will be deleted.</p>
 </template>
 <template id="sh-contact">
   <h2 id="sheetTitle">Contact</h2>
@@ -532,9 +549,9 @@ span.chip:hover{background:var(--field);color:var(--ink)}
     <li><b>As is.</b> The service is provided as it is, and it may be down or change at any time.</li>
   </ul>
 </template>
-
+ 
 <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
-
+ 
 <script src="config.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
 <script>
@@ -543,7 +560,7 @@ span.chip:hover{background:var(--field);color:var(--ink)}
 var $=function(id){return document.getElementById(id)};
 var topicEl=$('topic');
 var DEF_TOPIC=topicEl.value,DEF_CTX=$('ctx').value;
-
+ 
 function topic(){var v=topicEl.value.trim().replace(/\s+/g,' ');return v||'your topic'}
 function h(tag,cls,txt){var e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e}
 function btn(label,cls,fn){var b=h('button','btn '+cls,label);b.type='button';b.addEventListener('click',fn);return b}
@@ -551,7 +568,7 @@ function clear(el){while(el.firstChild)el.removeChild(el.firstChild)}
 function words(text){return text.split(/\s+/).filter(Boolean).length}
 function mmss(n){var m=Math.floor(n/60),s=n%60;return m+':'+(s<10?'0':'')+s}
 function isDefault(){return topicEl.value===DEF_TOPIC&&$('ctx').value===DEF_CTX}
-
+ 
 var toastTimer=null;
 function toast(msg){var t=$('toast');t.textContent=msg;t.hidden=false;clearTimeout(toastTimer);toastTimer=setTimeout(function(){t.hidden=true},1600)}
 function copy(text,label){
@@ -569,7 +586,7 @@ function copy(text,label){
     }else fallback();
   }catch(e){fallback()}
 }
-
+ 
 /* ---------- Supabase + the server function ---------- */
 var CFG=window.REELGOD_CONFIG||{};
 var sb=(window.supabase&&CFG.SUPABASE_URL&&CFG.SUPABASE_KEY)?window.supabase.createClient(CFG.SUPABASE_URL,CFG.SUPABASE_KEY):null;
@@ -578,11 +595,11 @@ var session=null;
 var ctl={};
 var aiDone={hooks:false};
 var NO_INPUT='Give me a topic or a few words about your video first.';
-
+ 
 /* ---------- Credits (the server is the boss, this only shows them) ---------- */
 var COST={hooks:1,script:3,captions:1,ideas:1,tags:0,timing:0};
 var DAILY=15;
-var cr={member:false,left:0,day:''};
+var cr={member:false,left:0,day:'',loaded:false};
 function istDay(){return new Date(Date.now()+19800000).toISOString().slice(0,10)}
 function trialUsed(){try{return localStorage.getItem('reelgod.trial')==='1'}catch(e){return false}}
 function markTrial(){try{localStorage.setItem('reelgod.trial','1')}catch(e){}}
@@ -609,13 +626,14 @@ function renderCredits(){
   var box=$('credit');clear(box);
   var gone=!cr.member&&trialUsed();
   var total=cr.member?DAILY:1,left=cr.member?cr.left:(gone?0:1);
-  var txt=cr.member?left+' of '+DAILY+' credits left today':(left>0?'1 free hook try left':'Free try used');
+  if(cr.member&&!cr.loaded)left=0;
+  var txt=cr.member?(cr.loaded?left+' of '+DAILY+' credits left today':'Checking your credits...'):(left>0?'1 free hook try left':'Free try used');
   var col=h('div');
   col.appendChild(h('div','mono',txt));
   var pips=h('div','pips');pips.setAttribute('aria-hidden','true');
   for(var i=0;i<total;i++)pips.appendChild(h('span','pip'+(i<left?' on':'')));
   col.appendChild(pips);
-  if(cr.member)col.appendChild(h('div','mono','Refills in '+untilRefill()));
+  if(cr.member&&cr.loaded)col.appendChild(h('div','mono','Refills in '+untilRefill()));
   box.appendChild(col);
   if(cr.member){
     box.appendChild(btn('Log out','ghost small',function(){if(sb)sb.auth.signOut()}));
@@ -635,6 +653,7 @@ function gate(kind){
     openLogin('signup');
     return false;
   }
+  if(!cr.loaded)return true;   /* credits still loading: the server decides */
   if(cr.day&&cr.day<istDay()){cr.left=DAILY;cr.day=istDay()}
   if(!cost||cr.left>=cost)return true;
   status(kind,'That costs '+cost+' credit'+(cost>1?'s':'')+' and you have '+cr.left+' left. Your credits refill in '+untilRefill()+'.',false);
@@ -642,14 +661,16 @@ function gate(kind){
 }
 async function loadProfile(){
   if(!sb||!session)return;
-  var r=await sb.from('profiles').select('credits,credits_day').eq('id',session.user.id).maybeSingle();
-  if(r.data){
+  var r=null;
+  try{r=await sb.from('profiles').select('credits,credits_day').eq('id',session.user.id).maybeSingle()}catch(e){}
+  if(r&&r.data){
     cr.left=r.data.credits_day<istDay()?DAILY:r.data.credits;
     cr.day=r.data.credits_day<istDay()?istDay():r.data.credits_day;
   }else{cr.left=DAILY;cr.day=istDay()}
+  cr.loaded=true;
   renderCredits();
 }
-
+ 
 /* ---------- human check (Cloudflare Turnstile, optional until you add a site key) ---------- */
 var tsReady=null;
 function loadTurnstile(){
@@ -675,9 +696,9 @@ function makeCheck(el){
 var guestCheck=null,loginCheck=null;
 function mountGuestCheck(){if(!guestCheck&&CFG.TURNSTILE_SITEKEY&&$('tsBox'))guestCheck=makeCheck($('tsGuest'))}
 function mountLoginCheck(){if(!loginCheck&&CFG.TURNSTILE_SITEKEY&&$('tsLogin'))loginCheck=makeCheck($('tsLogin'))}
-
+ 
 function hasInput(){return !!($('topic').value.trim()||$('ctx').value.trim())}
-
+ 
 function status(kind,msg,stop){
   var el=$('st-'+kind);el.hidden=false;
   el.firstElementChild.textContent=msg;
@@ -689,6 +710,7 @@ function errCopy(e){
   if(c==='no_credits')return "You're out of credits for today. They refill overnight.";
   if(c==='human_check_failed')return 'Finish the human check below the button, then try again.';
   if(c==='ai_failed')return "The writer had a hiccup, and you weren't charged. Press the button to try again.";
+  if(c==='rate_limited')return "You've used today's 10 free hashtag searches. They come back overnight.";
   if(c==='no_input')return NO_INPUT;
   if(c==='server_error')return "Your account hit a snag on my side, and you weren't charged. Log out, log back in and try again. If it keeps happening, email ReelGodcontact@gmail.com.";
   if(c==='network')return "Couldn't reach the server. Check your internet and try again.";
@@ -697,7 +719,7 @@ function errCopy(e){
 function strList(a,max){
   return (Array.isArray(a)?a:[]).filter(function(x){return typeof x==='string'&&x.trim()}).map(function(x){return x.trim()}).slice(0,max);
 }
-
+ 
 /* ---------- Read the video first (the brief) ---------- */
 var briefCache={key:'',val:null};
 function searchOn(){return canSearch&&$('useSearch').checked}
@@ -767,7 +789,7 @@ function syncBrief(){
   var st=$('briefStale');
   if(st)st.hidden=(briefCache.key===briefKey());
 }
-
+ 
 function params(extra){
   var o={topic:topicEl.value.trim(),ctx:$('ctx').value.trim(),plat:$('plat').value,lang:$('lang').value,tone:$('tone').value};
   if(extra)Object.keys(extra).forEach(function(k){o[k]=extra[k]});
@@ -790,8 +812,11 @@ async function callGenerate(kind,p,brief,signal){
   if(!res.ok)throw {code:data.error||'failed',status:res.status,detail:data.detail};
   return data;
 }
+var busy={};
+function syncBtn(){var k=active==='history'?'hooks':active;var b=$('genBtn');b.disabled=!!busy[k];b.setAttribute('aria-busy',busy[k]?'true':'false')}
 async function run(kind,extra,onOk){
-  if(ctl[kind])ctl[kind].abort();
+  if(busy[kind])return;   /* a second click must never start (and charge) a second request */
+  busy[kind]=true;syncBtn();
   var c=new AbortController();ctl[kind]=c;
   status(kind,'Reading your video...',true);
   var key=briefKey();
@@ -805,7 +830,7 @@ async function run(kind,extra,onOk){
     var b=r.brief?cleanBrief(r.brief):null;
     if(b){briefCache={key:key,val:b};showBrief(b)}else if(cached)showBrief(cached);
     onOk(r.result);
-    if(typeof r.credits==='number'){cr.left=r.credits;cr.day=istDay()}
+    if(typeof r.credits==='number'){cr.left=r.credits;cr.day=istDay();cr.loaded=true}
     else if(!cr.member){markTrial();if(guestCheck)guestCheck.reset()}
     renderCredits();
     if(cr.member)loadHistory();
@@ -819,9 +844,9 @@ async function run(kind,extra,onOk){
     if(guestCheck)guestCheck.reset();
     if(e&&e.detail)try{console.error('server said:',e.detail)}catch(x){}
     status(kind,errCopy(e),false);
-  }
+  }finally{busy[kind]=false;syncBtn()}
 }
-
+ 
 function emptyState(ul,title,body){
   clear(ul);
   var li=h('li','empty');li.appendChild(h('b',null,title));li.appendChild(document.createTextNode(body));ul.appendChild(li);
@@ -854,7 +879,7 @@ function renderEmpties(){
   e.appendChild(document.createTextNode('Press Write my script and you\'ll get it beat by beat, with what to say and what to show on screen.'));
   so.appendChild(e);
 }
-
+ 
 /* ---------- Hooks ---------- */
 var STYLE_NAME={curiosity:'Curiosity',shock:'Warning',story:'Story',contrarian:'Contrarian',howto:'How-to',fomo:'FOMO'};
 var STYLE_DESC={
@@ -877,7 +902,7 @@ function normStyle(s){
   if(s==='warning')return 'shock';
   return STYLE_NAME[s]?s:'';
 }
-
+ 
 /* ---------- Saving: your account when logged in, this browser for guests ---------- */
 var saved=[];   /* {id?: string, text: string}. An id means the item lives in your account. */
 var histDocs=[];
@@ -931,7 +956,7 @@ async function loadHistory(){
   });
   renderHistory();
 }
-
+ 
 /* ---------- History ---------- */
 var KIND_NAME={hooks:'Hooks',script:'Script',captions:'Captions',tags:'Hashtags',ideas:'Ideas'};
 function previewOf(v){
@@ -1000,14 +1025,14 @@ function renderHistory(){
     ul.appendChild(li);
   });
 }
-
+ 
 function toScript(text){
   $('sHook').value=text;
   setTab('script');
   try{$('tabs').scrollIntoView({behavior:'smooth',block:'start'})}catch(e){}
   if(!$('genBtn').disabled)genScript();
 }
-
+ 
 function renderSaved(){
   var ul=$('savedList');clear(ul);
   if(!saved.length){
@@ -1025,7 +1050,7 @@ function renderSaved(){
     ul.appendChild(li);
   });
 }
-
+ 
 function showHooks(items){
   var ul=$('hookList');clear(ul);
   items.forEach(function(it){
@@ -1074,7 +1099,7 @@ function genHooks(){
   $('hDesc').textContent=STYLE_DESC[style];
   run('hooks',{style:style},function(data){applyHooks(data)});
 }
-
+ 
 /* ---------- Script ---------- */
 function bracketed(el,text){
   text.split(/(\[[^\]]+\])/).forEach(function(p){
@@ -1140,7 +1165,7 @@ function genScript(){
   var len=parseInt($('sLen').value,10)||30;
   run('script',{len:len,fmt:$('sFmt').value,hook:$('sHook').value.trim()},function(data){applyScript(data,len)});
 }
-
+ 
 /* ---------- Captions ---------- */
 function showCaptions(list){
   var ul=$('capList');clear(ul);
@@ -1162,7 +1187,7 @@ function genCaptions(){
   if(!gate('captions'))return;
   run('captions',{},function(data){applyCaptions(data)});
 }
-
+ 
 /* ---------- Hashtags ---------- */
 var tagSets=null;
 function showTags(sets){
@@ -1194,7 +1219,7 @@ function mixTags(){
   var s=tagSets;if(!s)return '';
   return s.broad.slice(0,1).concat(s.mid.slice(0,2),s.niche.slice(0,2)).join(' ');
 }
-
+ 
 /* ---------- Ideas ---------- */
 function showIdeas(list){
   var ul=$('ideaList');clear(ul);
@@ -1222,7 +1247,7 @@ function genIdeas(){
   if(!gate('ideas'))return;
   run('ideas',{},function(data){applyIdeas(data)});
 }
-
+ 
 /* ---------- Timing ---------- */
 var TIMES={
   instagram:{wd:[[11,13],[19,21]],we:[[10,12]]},
@@ -1256,12 +1281,12 @@ function renderTiming(){
    'Whichever slot gets the most views in the first hour, stick with it for a month.'
   ].forEach(function(x){plan.appendChild(h('li',null,x))});
 }
-
+ 
 /* ---------- wiring ---------- */
 var active='hooks';
 var GEN={hooks:genHooks,script:genScript,captions:genCaptions,tags:genTags,ideas:genIdeas,timing:renderTiming,history:function(){setTab('hooks');genHooks()}};
 var GEN_LABEL={hooks:'Give me hooks',script:'Write my script',captions:'Write captions',tags:'Find hashtags',ideas:'Get ideas',timing:'Show me the times'};
-
+ 
 var tabs=Array.prototype.slice.call(document.querySelectorAll('.tab'));
 function setTab(name,focus){
   active=name;
@@ -1274,6 +1299,7 @@ function setTab(name,focus){
   });
   var k=name==='history'?'hooks':name;
   $('genBtn').textContent=GEN_LABEL[k]+(COST[k]?' · '+COST[k]+(COST[k]>1?' credits':' credit'):'');
+  syncBtn();
 }
 tabs.forEach(function(b,i){
   b.addEventListener('click',function(){setTab(b.getAttribute('data-tab'))});
@@ -1288,7 +1314,7 @@ tabs.forEach(function(b,i){
   var el=$('st-'+kind);
   el.lastElementChild.addEventListener('click',function(){if(ctl[kind])ctl[kind].abort()});
 });
-
+ 
 $('topicForm').addEventListener('submit',function(e){e.preventDefault();GEN[active]()});
 function onInputs(){syncBrief();if(!aiDone.hooks)renderHookEmpty()}
 ['topic','ctx'].forEach(function(id){$(id).addEventListener('input',onInputs)});
@@ -1299,9 +1325,14 @@ $('pPlat').addEventListener('change',renderTiming);
 $('tMix').addEventListener('click',function(){var m=mixTags();if(m)copy(m,'Copied your 5');else toast('Find hashtags first')});
 $('tAll').addEventListener('click',function(){var s=tagSets;if(s)copy(s.broad.concat(s.mid,s.niche).join(' '),'Copied all tags');else toast('Find hashtags first')});
 $('copyAllSaved').addEventListener('click',function(){copy(savedTexts().join('\n'),'Copied all saved hooks')});
+var curUser;   /* undefined until the first answer, then the user id or null */
 function onSession(s){
   session=s||null;
   cr.member=!!session;
+  var uid=session?session.user.id:null;
+  if(uid===curUser)return;   /* token refresh or tab refocus: same person, nothing to reload */
+  curUser=uid;
+  cr.loaded=false;
   if(!session){cr.left=0;cr.day='';histDocs=[]}
   else if(!recovering){closeAuth()}
   ['hooks','script','captions','tags','ideas'].forEach(hideStatus);
@@ -1413,7 +1444,7 @@ setInterval(function(){
   if(cr.member&&cr.day&&cr.day<istDay()){cr.left=DAILY;cr.day=istDay()}
   renderCredits();
 },60000);
-
+ 
 mountGuestCheck();
 loadSaved();
 renderCredits();
@@ -1457,3 +1488,4 @@ window.addEventListener('hashchange',fromHash);fromHash();
 </script>
 </body>
 </html>
+ 
