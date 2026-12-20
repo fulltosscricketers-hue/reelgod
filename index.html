@@ -67,7 +67,7 @@ h1{font-family:var(--display);font-weight:400;font-size:clamp(2.1rem,7.5vw,3.7re
 input[type=checkbox]{width:20px;height:20px;accent-color:var(--accent);margin:2px 0 0;flex:none}
 .small-hint{color:var(--muted);font-size:.88rem;margin:0 0 0 30px}
 .ctx-opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
-input[type=text],input[type=email],select,textarea{font:inherit;color:var(--ink);background:var(--field);border:2px solid var(--edge);border-radius:10px;padding:10px 12px;min-height:46px;width:100%;min-width:0}
+input[type=text],input[type=email],input[type=password],select,textarea{font:inherit;color:var(--ink);background:var(--field);border:2px solid var(--edge);border-radius:10px;padding:10px 12px;min-height:46px;width:100%;min-width:0}
 textarea{resize:vertical;min-height:110px}
 input[type=text]{font-size:1.05rem}
 input::placeholder,textarea::placeholder{color:var(--muted)}
@@ -165,6 +165,43 @@ span.chip:hover{background:var(--field);color:var(--ink)}
 .sheet-card ul{padding-left:1.2em;margin:0 0 10px}
 .sheet-card .stamp{font-family:var(--mono);font-size:.78rem;color:var(--muted)}
 .sheet-card .btn{margin-top:8px}
+.auth-wrap{position:fixed;inset:0;z-index:25;background:rgba(21,18,14,.62);display:flex;align-items:flex-start;justify-content:center;overflow-y:auto;padding:calc(20px + env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) calc(20px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}
+.auth-card{background:var(--surface);color:var(--ink);border:2px solid var(--edge);border-radius:18px;box-shadow:6px 6px 0 var(--shadow);width:100%;max-width:440px;margin:auto 0;padding:24px;min-width:0;position:relative}
+.auth-x{position:absolute;top:12px;right:12px;width:38px;height:38px;border-radius:50%;border:2px solid var(--edge);background:var(--surface);color:var(--ink);font:inherit;font-size:1.2rem;line-height:1;cursor:pointer}
+.auth-brand{display:flex;align-items:center;gap:8px;font-family:var(--display);font-size:1.15rem}
+.auth-brand svg{width:26px;height:26px}
+.auth-title{font-family:var(--display);font-weight:400;font-size:1.7rem;line-height:1.1;margin:14px 0 6px;text-wrap:balance}
+.auth-sub{margin:0 0 16px;color:var(--muted);font-size:.98rem}
+.auth-tabs{display:grid;grid-template-columns:1fr 1fr;gap:4px;background:var(--soft);border:2px solid var(--edge);border-radius:12px;padding:4px;margin-bottom:16px}
+.auth-tab{font:inherit;font-weight:800;border:0;border-radius:8px;padding:9px 6px;background:transparent;color:var(--ink);cursor:pointer;min-height:40px}
+.auth-tab[aria-selected=true]{background:var(--ink);color:var(--bg)}
+.gbtn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;font:inherit;font-weight:800;color:#1f1f1f;background:#fff;border:2px solid var(--edge);border-radius:12px;box-shadow:3px 3px 0 var(--shadow);min-height:48px;padding:10px 14px;cursor:pointer}
+.gbtn svg{width:20px;height:20px;flex:none}
+.gbtn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--shadow)}
+.divider{display:flex;align-items:center;gap:12px;margin:16px 0;color:var(--muted);font-family:var(--mono);font-size:.74rem;letter-spacing:.08em;text-transform:uppercase}
+.divider::before,.divider::after{content:"";flex:1;height:2px;background:var(--edge);opacity:.25}
+.fld{margin-bottom:12px}
+.fld label{display:block;font-family:var(--mono);font-size:.74rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+.pw-wrap{position:relative}
+.pw-wrap input{padding-right:78px}
+.pw-toggle{position:absolute;right:6px;top:50%;transform:translateY(-50%);font:inherit;font-weight:800;font-size:.85rem;background:var(--surface);color:var(--ink);border:2px solid var(--edge);border-radius:8px;padding:5px 10px;min-height:34px;cursor:pointer}
+.meter{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin-top:8px}
+.meter i{height:6px;border-radius:3px;background:var(--soft)}
+.meter i.on{background:var(--low)}
+.meter.s2 i.on{background:var(--mid)}.meter.s3 i.on,.meter.s4 i.on{background:var(--good)}
+.meter-note{margin:6px 0 0;font-size:.85rem;color:var(--muted)}
+.check-row{display:flex;gap:10px;align-items:flex-start;margin:4px 0 12px;font-size:.92rem}
+.check-row input{width:20px;height:20px;margin:2px 0 0;flex:none;accent-color:var(--accent)}
+.check-row a,.linklike{color:var(--ink);font-weight:800;text-decoration:underline;text-decoration-color:var(--accent);text-decoration-thickness:2px;text-underline-offset:3px;background:none;border:0;padding:0;font:inherit;font-weight:800;cursor:pointer}
+.human{margin:4px 0 12px}
+.human p{margin:0 0 6px;font-family:var(--mono);font-size:.74rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.hp{position:absolute!important;left:-9999px!important;width:1px;height:1px;overflow:hidden}
+.auth-go{width:100%;min-height:50px}
+.auth-msg{margin:12px 0 0;padding:10px 12px;border-radius:10px;border:2px solid var(--edge);background:var(--soft);font-size:.95rem}
+.auth-msg.err{border-color:var(--low);color:var(--low);background:var(--surface)}
+.auth-msg.ok{border-color:var(--good);color:var(--good);background:var(--surface)}
+.auth-foot{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-top:14px;font-size:.92rem;color:var(--muted)}
+.login-form label{display:block;font-family:var(--mono);font-size:.74rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
 .score{display:flex;align-items:center;gap:8px}
 .track{width:72px;height:6px;border-radius:3px;background:var(--soft);overflow:hidden}
 .fill{height:100%;border-radius:3px;background:currentColor}
@@ -202,22 +239,47 @@ span.chip:hover{background:var(--field);color:var(--ink)}
     <div class="credit" id="credit"></div>
   </header>
 
-  <div class="card login" id="loginPanel" hidden>
-    <h2 class="sc-title">Log in for 15 credits a day</h2>
-    <p class="sc-show">Guests get one free hook try. Members get 15 credits every day, and they refill overnight.</p>
-    <div class="actions" style="margin-left:0">
-      <button class="btn primary small" type="button" id="loginGoogle">Continue with Google</button>
-    </div>
-    <form id="emailForm" class="topic" style="margin-top:16px">
-      <label for="loginEmail">Or get a login link by email</label>
-      <input type="email" id="loginEmail" autocomplete="email" placeholder="you@example.com" required>
-      <div id="tsLogin"></div>
-      <div class="actions" style="margin-left:0;margin-top:10px">
-        <button class="btn ghost small" type="submit" id="emailBtn">Email me a link</button>
-        <button class="btn ghost small" type="button" id="loginClose">Not now</button>
+  <div class="auth-wrap" id="loginPanel" hidden>
+    <div class="auth-card" role="dialog" aria-modal="true" aria-labelledby="loginTitle" tabindex="-1" id="authCard">
+      <button class="auth-x" type="button" id="loginClose" aria-label="Close">&times;</button>
+      <div class="auth-brand"><svg viewBox="0 0 32 32" aria-hidden="true"><ellipse cx="20" cy="5" rx="7" ry="2.6" fill="none" stroke="var(--accent)" stroke-width="2.4"/><path d="M20 10v12a6.5 6.5 0 0 1-13 0v-1M3.5 19.5l3 3 3-3" fill="none" stroke="var(--ink)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>ReelGod</div>
+      <h2 class="auth-title" id="loginTitle">Welcome back</h2>
+      <p class="auth-sub" id="loginSub">Log in to get your 15 free credits every day.</p>
+      <div class="auth-tabs" role="tablist" id="authTabs">
+        <button class="auth-tab" type="button" role="tab" id="tabLogin" aria-selected="true">Log in</button>
+        <button class="auth-tab" type="button" role="tab" id="tabSignup" aria-selected="false">Sign up</button>
       </div>
-    </form>
-    <p class="why" id="loginMsg" role="status"></p>
+      <div id="googleRow">
+        <button class="gbtn" type="button" id="loginGoogle"><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg><span>Continue with Google</span></button>
+        <div class="divider" id="orLine">or with email</div>
+      </div>
+      <form id="emailForm" novalidate>
+        <div class="fld" id="emailRow">
+          <label for="loginEmail">Email</label>
+          <input type="email" id="loginEmail" autocomplete="email" placeholder="you@example.com" inputmode="email">
+        </div>
+        <div class="fld">
+          <label for="loginPass" id="passLabel">Password</label>
+          <div class="pw-wrap">
+            <input type="password" id="loginPass" autocomplete="current-password" placeholder="At least 8 characters">
+            <button class="pw-toggle" type="button" id="pwToggle" aria-pressed="false">Show</button>
+          </div>
+          <div id="pwMeterBox" hidden>
+            <div class="meter" id="pwMeter" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+            <p class="meter-note" id="pwNote">Use 8 or more characters. Mixing letters, numbers and symbols makes it stronger.</p>
+          </div>
+        </div>
+        <div class="hp" aria-hidden="true"><label for="loginSite">Website</label><input type="text" id="loginSite" name="website" tabindex="-1" autocomplete="off"></div>
+        <label class="check-row" id="agreeRow" hidden><input type="checkbox" id="agree"><span>I agree to the <button class="linklike" type="button" data-sheet="terms">Terms</button> and <button class="linklike" type="button" data-sheet="privacy">Privacy</button>.</span></label>
+        <div class="human" id="humanBox" hidden><p>Quick check</p><div id="tsLogin"></div></div>
+        <button class="btn primary auth-go" type="submit" id="emailBtn">Log in</button>
+      </form>
+      <p class="auth-msg" id="loginMsg" role="status" aria-live="polite" hidden></p>
+      <div class="auth-foot">
+        <button class="linklike" type="button" id="forgotBtn">Forgot your password?</button>
+        <span>15 free credits a day. No card needed.</span>
+      </div>
+    </div>
   </div>
 
     <h1>Don't waste your first <span class="swipe">three seconds.</span></h1>
@@ -536,10 +598,12 @@ function untilRefill(){
   var mins=Math.max(1,Math.round((next-n)/60000)),hh=Math.floor(mins/60),mm=mins%60;
   return hh>0?hh+'h '+mm+'m':mm+'m';
 }
-function openLogin(){
+function openLogin(m){
   var p=$('loginPanel');p.hidden=false;
+  document.documentElement.style.overflow='hidden';
+  if(m&&typeof m==='string')setMode(m);else if(mode!=='reset')setMode(mode);
   mountLoginCheck();
-  try{p.scrollIntoView({block:'nearest',behavior:'smooth'})}catch(e){}
+  try{$('authCard').focus()}catch(e){}
 }
 function renderCredits(){
   var box=$('credit');clear(box);
@@ -556,7 +620,7 @@ function renderCredits(){
   if(cr.member){
     box.appendChild(btn('Log out','ghost small',function(){if(sb)sb.auth.signOut()}));
   }else{
-    box.appendChild(btn('Log in','ghost small',function(){var p=$('loginPanel');if(p.hidden)openLogin();else p.hidden=true}));
+    box.appendChild(btn('Log in','ghost small',function(){var p=$('loginPanel');if(p.hidden)openLogin();else closeAuth()}));
   }
   var tb=$('tsBox');if(tb)tb.hidden=cr.member||gone||!CFG.TURNSTILE_SITEKEY;
 }
@@ -567,8 +631,8 @@ function gate(kind){
     if(kind==='hooks'&&!trialUsed())return true;
     status(kind,kind==='hooks'
       ?"You've used your free try. Log in and you get 15 credits every day."
-      :'This one is for logged-in creators. Log in and you get 15 credits every day. Guests get one free hook try.',false);
-    openLogin();
+      :'This one is for logged-in creators. Make a free account and you get 15 credits every day. Guests get one free hook try.',false);
+    openLogin('signup');
     return false;
   }
   if(cr.day&&cr.day<istDay()){cr.left=DAILY;cr.day=istDay()}
@@ -750,7 +814,7 @@ async function run(kind,extra,onOk){
     clearTimeout(t);clearTimeout(t2);
     if(ctl[kind]!==c)return;
     if(e&&e.code==='cancelled'){hideStatus(kind);return}
-    if(e&&e.code==='login_required'){markTrial();renderCredits();status(kind,"You've used your free try. Log in and you get 15 credits every day.",false);openLogin();return}
+    if(e&&e.code==='login_required'){markTrial();renderCredits();status(kind,"You've used your free try. Make a free account and you get 15 credits every day.",false);openLogin('signup');return}
     if(e&&e.code==='no_credits'){loadProfile()}
     if(guestCheck)guestCheck.reset();
     if(e&&e.detail)try{console.error('server said:',e.detail)}catch(x){}
@@ -1239,34 +1303,111 @@ function onSession(s){
   session=s||null;
   cr.member=!!session;
   if(!session){cr.left=0;cr.day='';histDocs=[]}
-  else{$('loginPanel').hidden=true}
+  else if(!recovering){closeAuth()}
   ['hooks','script','captions','tags','ideas'].forEach(hideStatus);
   renderCredits();
   if(session){loadProfile();loadSaved();loadHistory()}else{loadSaved()}
   setNotes();
 }
-function loginMsg(t){$('loginMsg').textContent=t}
-$('loginClose').addEventListener('click',function(){$('loginPanel').hidden=true});
+function loginMsg(t,kind){var m=$('loginMsg');m.textContent=t||'';m.hidden=!t;m.className='auth-msg'+(kind?' '+kind:'')}
+function closeAuth(){$('loginPanel').hidden=true;document.documentElement.style.overflow=''}
+$('loginClose').addEventListener('click',closeAuth);
+$('loginPanel').addEventListener('click',function(e){if(e.target===$('loginPanel'))closeAuth()});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!$('loginPanel').hidden&&$('sheet').hidden)closeAuth()});
 $('loginGoogle').addEventListener('click',function(){
   if(!sb){loginMsg("The site isn't connected to its server yet.");return}
   sb.auth.signInWithOAuth({provider:'google',options:{redirectTo:location.origin+location.pathname}}).then(function(r){
     if(r&&r.error)loginMsg("Couldn't start Google login. Try again in a minute.");
   });
 });
-$('emailForm').addEventListener('submit',function(e){
-  e.preventDefault();
-  if(!sb){loginMsg("The site isn't connected to its server yet.");return}
+var mode='login',recovering=false;
+function setMode(m){
+  mode=m;
+  var T={login:['Welcome back','Log in to get your 15 free credits every day.','Log in'],
+         signup:['Make your free account','15 free credits every day. They refill overnight.','Create account'],
+         reset:['Choose a new password','Pick something you have not used on other sites.','Save new password']}[m];
+  $('loginTitle').textContent=T[0];$('loginSub').textContent=T[1];$('emailBtn').textContent=T[2];
+  $('tabLogin').setAttribute('aria-selected',String(m==='login'));
+  $('tabSignup').setAttribute('aria-selected',String(m==='signup'));
+  $('authTabs').hidden=m==='reset';
+  $('googleRow').hidden=m==='reset';
+  $('emailRow').hidden=m==='reset';
+  $('forgotBtn').hidden=m!=='login';
+  $('agreeRow').hidden=m!=='signup';
+  $('pwMeterBox').hidden=m==='login';
+  $('humanBox').hidden=m==='reset'||!CFG.TURNSTILE_SITEKEY;
+  $('passLabel').textContent=m==='reset'?'New password':'Password';
+  $('loginPass').autocomplete=m==='login'?'current-password':'new-password';
+  loginMsg('');
+  strength();
+}
+function strength(){
+  var v=$('loginPass').value,n=0;
+  if(v.length>=8)n++;
+  if(v.length>=12)n++;
+  if(/[a-z]/i.test(v)&&/\d/.test(v))n++;
+  if(/[^a-z0-9]/i.test(v)&&v.length>=8)n++;
+  if(!v)n=0;
+  var box=$('pwMeter');box.className='meter s'+n;
+  [].forEach.call(box.children,function(el,i){el.className=i<n?'on':''});
+  $('pwNote').textContent=!v?'Use 8 or more characters. Mixing letters, numbers and symbols makes it stronger.':(v.length<8?'Keep going, you need at least 8 characters.':['','Okay. A longer one is safer.','Good.','Strong.','Very strong.'][n]);
+}
+$('loginPass').addEventListener('input',strength);
+$('pwToggle').addEventListener('click',function(){
+  var shown=$('loginPass').type==='text';
+  $('loginPass').type=shown?'password':'text';
+  this.textContent=shown?'Show':'Hide';this.setAttribute('aria-pressed',String(!shown));
+});
+$('tabLogin').addEventListener('click',function(){setMode('login')});
+$('tabSignup').addEventListener('click',function(){setMode('signup')});
+function authCopy(err){
+  var m=String((err&&err.message)||'').toLowerCase(),st=err&&err.status;
+  if(m.indexOf('invalid login')>-1)return "That email and password don't match. Check them and try again.";
+  if(m.indexOf('already registered')>-1)return 'That email already has an account. Switch to Log in.';
+  if(m.indexOf('not confirmed')>-1)return 'Confirm your email first. Check your inbox for the link.';
+  if(m.indexOf('captcha')>-1)return "The human check didn't pass. Wait for the tick and try again.";
+  if(st===429||m.indexOf('rate limit')>-1||m.indexOf('too many')>-1)return 'Too many tries. Wait a few minutes and try again.';
+  if(m.indexOf('password')>-1&&(m.indexOf('weak')>-1||m.indexOf('least')>-1||m.indexOf('short')>-1))return 'Pick a stronger password, at least 8 characters.';
+  return "That didn't work. Check your details and try again in a minute.";
+}
+$('forgotBtn').addEventListener('click',async function(){
+  if(!sb)return;
   var email=$('loginEmail').value.trim();
-  if(!email)return;
-  if(CFG.TURNSTILE_SITEKEY&&!(loginCheck&&loginCheck.token)){loginMsg('Finish the human check first.');return}
-  var b=$('emailBtn');b.disabled=true;loginMsg('Sending...');
-  var o={emailRedirectTo:location.origin+location.pathname};
+  if(!email){loginMsg('Type your email above first, then tap Forgot your password.','err');return}
+  if(CFG.TURNSTILE_SITEKEY&&!(loginCheck&&loginCheck.token)){loginMsg('Finish the human check first.','err');return}
+  loginMsg('Sending...');
+  var o={redirectTo:location.origin+location.pathname};
   if(loginCheck&&loginCheck.token)o.captchaToken=loginCheck.token;
-  sb.auth.signInWithOtp({email:email,options:o}).then(function(r){
-    b.disabled=false;
-    if(loginCheck)loginCheck.reset();
-    loginMsg(r.error?"Couldn't send that. Check the address and try again in a minute.":'Check your email and tap the link. It opens ReelGod and logs you in.');
-  });
+  var r=await sb.auth.resetPasswordForEmail(email,o);
+  if(loginCheck)loginCheck.reset();
+  if(r.error)loginMsg(authCopy(r.error),'err');else loginMsg('If that email has an account, a reset link is on its way. Open it to choose a new password.','ok');
+});
+$('emailForm').addEventListener('submit',async function(e){
+  e.preventDefault();
+  if(!sb){loginMsg("The site isn't connected to its server yet.",'err');return}
+  if($('loginSite').value){loginMsg('Almost there. Open the confirmation link we emailed you, then come back and log in.','ok');return}  /* bots fill the hidden field */
+  var email=$('loginEmail').value.trim(),pass=$('loginPass').value;
+  if(mode!=='reset'&&(!email||email.indexOf('@')<1)){loginMsg('Enter a valid email.','err');return}
+  if(pass.length<8){loginMsg('Use at least 8 characters for the password.','err');return}
+  if(mode==='signup'&&!$('agree').checked){loginMsg('Tick the box to agree to the Terms and Privacy.','err');return}
+  if(mode!=='reset'&&CFG.TURNSTILE_SITEKEY&&!(loginCheck&&loginCheck.token)){loginMsg('Finish the human check first.','err');return}
+  var b=$('emailBtn');b.disabled=true;loginMsg('One moment...');
+  var cap=(loginCheck&&loginCheck.token)?{captchaToken:loginCheck.token}:{};
+  try{
+    if(mode==='reset'){
+      var r0=await sb.auth.updateUser({password:pass});
+      if(r0.error){loginMsg(authCopy(r0.error),'err');return}
+      recovering=false;$('loginPass').value='';setMode('login');closeAuth();toast('Password changed');
+    }else if(mode==='signup'){
+      var r1=await sb.auth.signUp({email:email,password:pass,options:Object.assign({emailRedirectTo:location.origin+location.pathname},cap)});
+      if(r1.error){loginMsg(authCopy(r1.error),'err');return}
+      if(!r1.data||!r1.data.session)loginMsg('Almost there. Open the confirmation link we emailed you, then come back and log in.','ok');
+    }else{
+      var r2=await sb.auth.signInWithPassword({email:email,password:pass,options:cap});
+      if(r2.error){loginMsg(authCopy(r2.error),'err');return}
+    }
+  }catch(x){loginMsg(authCopy(x),'err')}
+  finally{b.disabled=false;if(loginCheck&&mode!=='reset')loginCheck.reset();$('loginPass').value='';strength()}
 });
 setInterval(function(){
   if(cr.member&&cr.day&&cr.day<istDay()){cr.left=DAILY;cr.day=istDay()}
@@ -1280,7 +1421,10 @@ $('hDesc').textContent=STYLE_DESC.mix;
 renderTip();renderEmpties();renderTiming();setTab('hooks');
 setNotes();
 if(sb){
-  sb.auth.onAuthStateChange(function(ev,s){setTimeout(function(){onSession(s)},0)});
+  sb.auth.onAuthStateChange(function(ev,s){
+    if(ev==='PASSWORD_RECOVERY'){recovering=true;openLogin();setMode('reset')}
+    setTimeout(function(){onSession(s)},0);
+  });
   sb.auth.getSession().then(function(r){onSession(r.data&&r.data.session)});
 }
 })();
