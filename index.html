@@ -923,7 +923,14 @@ function normStyle(s){
 var saved=[];   /* {id?: string, text: string}. An id means the item lives in your account. */
 var histDocs=[];
 function localSaved(){try{var r=localStorage.getItem('reelgod.saved');if(r){var a=JSON.parse(r);if(Array.isArray(a))return a.filter(function(x){return typeof x==='string'&&x})}}catch(e){}return []}
-function storeLocal(){try{localStorage.setItem('reelgod.saved',JSON.stringify(saved.map(function(x){return x.text})))}catch(e){}}
+function storeLocal(){try{localStorage.setItem('reelgod.saved',JSON.stringify(saved.map(function(x){return x.text})));return true}catch(e){return false}}
+function dbWhy(err){
+  var m=String((err&&err.message)||'').toLowerCase(),c=err&&err.code;
+  if(c==='PGRST205'||c==='42P01'||m.indexOf('schema cache')>-1||m.indexOf('does not exist')>-1)return 'setup';
+  if(c==='42501'||c==='PGRST301'||m.indexOf('jwt')>-1||m.indexOf('row-level security')>-1)return 'login';
+  if(m.indexOf('failed to fetch')>-1||m.indexOf('networkerror')>-1||m.indexOf('network')>-1)return 'network';
+  return 'other';
+}
 function savedTexts(){return saved.map(function(x){return x.text})}
 function setNotes(){
   $('savedNote').textContent=cr.member
@@ -947,11 +954,22 @@ async function loadSaved(){
 }
 async function addSaved(text){
   if(savedTexts().indexOf(text)!==-1){toast('Already saved');return}
-  if(cr.member&&sb){
-    var r=await sb.from('saved_hooks').insert({user_id:session.user.id,body:text,platform:$('plat').value}).select('id').single();
-    if(r.error){toast("Couldn't save that one");return}
-    saved.unshift({id:r.data.id,text:text});renderSaved();toast('Saved');
-  }else{saved.unshift({text:text});storeLocal();renderSaved();toast('Saved')}
+  if(cr.member&&sb&&session){
+    var r=null;
+    try{r=await sb.from('saved_hooks').insert({user_id:session.user.id,body:text,platform:$('plat').value}).select('id').single()}catch(err){r={error:err}}
+    if(r&&!r.error&&r.data&&r.data.id){saved.unshift({id:r.data.id,text:text});renderSaved();toast('Saved to your account');return}
+    try{console.error('save hook failed:',r&&r.error)}catch(x){}
+    var why=dbWhy(r&&r.error);
+    if(why==='login'){toast('Your login expired. Log out, log back in and try again.');return}
+    if(why==='network'){toast('No connection. Check your internet and try again.');return}
+    /* the account could not take it, so keep it in this browser instead of losing it */
+    saved.unshift({text:text});
+    toast(storeLocal()?"Saved in this browser (couldn't reach your account)":"Couldn't save that one");
+    renderSaved();return;
+  }
+  saved.unshift({text:text});
+  toast(storeLocal()?'Saved in this browser':'Saved for this visit only. Your browser blocks storage.');
+  renderSaved();
 }
 async function removeSaved(i){
   var it=saved[i];if(!it)return;
@@ -1341,7 +1359,15 @@ document.addEventListener('click',async function(e){
   var r=null;
   try{r=await sb.from('waitlist').insert({user_id:session.user.id,email:session.user.email||null})}catch(err){}
   b.disabled=false;
-  if(!r||(r.error&&r.error.code!=='23505')){say("Couldn't save that. Try again in a minute.");return}
+  if(!r||(r.error&&r.error.code!=='23505')){
+    try{console.error('waitlist failed:',r&&r.error)}catch(x){}
+    var why=dbWhy(r&&r.error);
+    say(why==='setup'?"The list isn't switched on yet. Email ReelGodcontact@gmail.com with the word PRO and we'll add you by hand."
+       :why==='login'?'Your login expired. Log out, log back in and try again.'
+       :why==='network'?'No connection. Check your internet and try again.'
+       :"Couldn't save that. Try again in a minute, or email ReelGodcontact@gmail.com with the word PRO.");
+    return;
+  }
   b.hidden=true;
   say(r.error?"You're already on the list.":"You're on the list. We'll email you when Pro opens.");
 });
