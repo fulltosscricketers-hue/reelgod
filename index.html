@@ -725,7 +725,11 @@ function errCopy(e){
   var c=e&&e.code;
   if(c==='no_credits')return "You're out of credits for today. They refill overnight. Pro, with more credits a day, is coming soon.";
   if(c==='human_check_failed')return 'Finish the human check below the button, then try again.';
-  if(c==='ai_failed')return "The writer had a hiccup, and you weren't charged. Press the button to try again.";
+  if(c==='ai_failed'){
+    var d=String(e.detail||'');
+    if(/^http_(429|500|502|503|504)$/.test(d)||d==='timeout')return "The AI is very busy right now. You weren't charged. Wait a few seconds and press the button again.";
+    return "The writer had a hiccup, and you weren't charged. Press the button to try again.";
+  }
   if(c==='rate_limited')return "You've used today's 10 free hashtag searches. They come back overnight.";
   if(c==='no_input')return NO_INPUT;
   if(c==='server_error')return "Your account hit a snag on my side, and you weren't charged. Log out, log back in and try again. If it keeps happening, email ReelGodcontact@gmail.com.";
